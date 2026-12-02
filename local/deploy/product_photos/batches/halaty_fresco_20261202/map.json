@@ -1,0 +1,101 @@
+[
+ {
+  "name": "Халат двухсторонний Dune, 100% полиэстер, бежевый/белый",
+  "code": "khalat-dvukhstoronniy-dune-100-poliester-bezhevyy-belyy",
+  "files": [
+   "img/khalat-dune-1.jpg",
+   "img/khalat-dune-2.jpg",
+   "img/khalat-dune-3.jpg",
+   "img/khalat-dune-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Dune.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop --keep-bg (бежевое изделие: выбеливание фона искажало цвет ткани)"
+ },
+ {
+  "name": "Халат двухсторонний Canali, 100% хлопок, белый",
+  "code": "khalat-dvukhstoronniy-canali-100-khlopok-belyy",
+  "files": [
+   "img/khalat-canali-1.jpg",
+   "img/khalat-canali-2.jpg",
+   "img/khalat-canali-3.jpg",
+   "img/khalat-canali-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Canali.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+ },
+ {
+  "name": "Халат двухсторонний Catena, вафельная ткань/велюр, хлопок/полиэстер, белый",
+  "code": "khalat-dvukhstoronniy-catena-vafelnaya-tkan-velyur-khlopok-poliester-belyy",
+  "files": [
+   "img/khalat-catena-1.jpg",
+   "img/khalat-catena-2.jpg",
+   "img/khalat-catena-3.jpg",
+   "img/khalat-catena-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Catena.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен); превью — предметный кадр (второй в архиве), первый кадр перенесён в галерею"
+ },
+ {
+  "name": "Халат двухсторонний Francia, 100% полиэстер, белый",
+  "code": "khalat-dvukhstoronniy-francia-100-poliester-belyy",
+  "files": [
+   "img/khalat-francia-1.jpg",
+   "img/khalat-francia-2.jpg",
+   "img/khalat-francia-3.jpg",
+   "img/khalat-francia-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Francia.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+ },
+ {
+  "name": "Халат вафельный Massoni Leggero, 100% хлопок, серый/белый",
+  "code": "khalat-vafelnyy-massoni-leggero-100-khlopok-seryy-belyy",
+  "files": [
+   "img/khalat-massoni-leggero-1.jpg",
+   "img/khalat-massoni-leggero-2.jpg",
+   "img/khalat-massoni-leggero-3.jpg",
+   "img/khalat-massoni-leggero-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Massoni Leggero.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+ },
+ {
+  "name": "Халат Lino, лён/вискоза 50/50, бежевый/песочный",
+  "code": "khalat-lino-len-viskoza-50-50-bezhevyy-pesochnyy",
+  "files": [
+   "img/khalat-lino-1.jpg",
+   "img/khalat-lino-2.jpg",
+   "img/khalat-lino-3.jpg",
+   "img/khalat-lino-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Lino.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop --keep-bg (бежевое изделие: выбеливание фона искажало цвет ткани)"
+ },
+ {
+  "name": "Халат вафельный Pillola, 100% хлопок, белый",
+  "code": "khalat-vafelnyy-pillola-100-khlopok-belyy",
+  "files": [
+   "img/khalat-pillola-1.jpg",
+   "img/khalat-pillola-2.jpg",
+   "img/khalat-pillola-3.jpg",
+   "img/khalat-pillola-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Pillola.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+ },
+ {
+  "name": "Халат двухсторонний Massoni, вафельная ткань/велюр, 100% хлопок, белый",
+  "code": "khalat-dvukhstoronniy-massoni-vafelnaya-tkan-velyur-100-khlopok-belyy",
+  "files": [
+   "img/khalat-massoni-1.jpg",
+   "img/khalat-massoni-2.jpg",
+   "img/khalat-massoni-3.jpg",
+   "img/khalat-massoni-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Massoni.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+ },
+ {
+  "name": "Халат двухсторонний Privilegio, вафля-махра, 100% хлопок, белый",
+  "code": "khalat-dvukhstoronniy-privilegio-vaflya-makhra-100-khlopok-belyy",
+  "files": [
+   "img/khalat-privilegio-1.jpg",
+   "img/khalat-privilegio-2.jpg",
+   "img/khalat-privilegio-3.jpg",
+   "img/khalat-privilegio-4.jpg"
+  ],
+  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Privilegio.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+ }
+]
