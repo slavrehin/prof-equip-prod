@@ -12,13 +12,35 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true){die();}
 /** @var string $componentPath */
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
-$idBrand = GetIDByCode($arResult["VARIABLES"]["ELEMENT_CODE"],$arParams["IBLOCK_ID"]);
+$brandCode = $arResult["VARIABLES"]["ELEMENT_CODE"];
+$idBrand = GetIDByCode($brandCode,$arParams["IBLOCK_ID"]);
+
+// Посадка бренда (задача Б24 №9773): содержимое — свойства BLAND_* элемента бренда,
+// вкладка «Лендинг». Разметку собираем в буфер, потому что её место на странице
+// относительно каталога задаётся в админке («Где показывать каталог бренда»).
+// Посадка не заполнена или выключена — $landing['active'] = false, страница как раньше.
+ob_start();
+$landing = $APPLICATION->IncludeComponent(
+    "custom:brand.landing",
+    "",
+    [
+        "BRAND_CODE" => $brandCode,
+        "IBLOCK_ID" => $arParams["IBLOCK_ID"],
+        "CACHE_TIME" => 3600,
+    ],
+    $component
+);
+$landingHtml = ob_get_clean();
+$landingOn = is_array($landing) && !empty($landing["active"]);
+$catalogPos = $landingOn ? ($landing["catalogPos"] ?? "bottom") : "top";
 ?>
 
-<section class="brand">
+<section class="brand<?=$landingOn ? " brand--landing" : ""?>">
     <div class="brand__inner container">
-        <div class="title-block">
-            <h1 class="title-block__title"><?=GetNameByCode($arResult["VARIABLES"]["ELEMENT_CODE"],$arParams["IBLOCK_ID"]);?></h1>
+        <div class="title-block<?=$landingOn ? " title-block--crumbs-only" : ""?>">
+            <?if (!$landingOn):?>
+                <h1 class="title-block__title"><?=GetNameByCode($brandCode,$arParams["IBLOCK_ID"]);?></h1>
+            <?endif;?>
             <?$APPLICATION->IncludeComponent(
                     "bitrix:breadcrumb",
                     "",
@@ -29,6 +51,7 @@ $idBrand = GetIDByCode($arResult["VARIABLES"]["ELEMENT_CODE"],$arParams["IBLOCK_
                     )
                 ); ?> 
         </div>
+        <?if ($catalogPos === "bottom"):?><?=$landingHtml?><?endif;?>
         <? global $arrFilter;
         $arrFilter = array("IBLOCK_ID" =>  GetIBlockIDByCode("catalog"), "PROPERTY_BRAND"=>$idBrand);
 		$countElements = CIBlockElement::GetList(
@@ -37,7 +60,15 @@ $idBrand = GetIDByCode($arResult["VARIABLES"]["ELEMENT_CODE"],$arParams["IBLOCK_
 			array(),
 			false
 		);
-		if ($idBrand && $countElements):?>
+		if ($idBrand && $countElements && $catalogPos !== "none"):?>
+			<?if ($landingOn && ($landing["catalogTitle"] ?? "") !== ""):?>
+				<div class="brand__catalog-head">
+					<h2 class="brand__catalog-title"><?=htmlspecialcharsbx($landing["catalogTitle"])?></h2>
+					<?if (($landing["catalogLead"] ?? "") !== ""):?>
+						<p class="brand__catalog-lead"><?=nl2br(htmlspecialcharsbx($landing["catalogLead"]), false)?></p>
+					<?endif;?>
+				</div>
+			<?endif;?>
 			<div class="catalog__features"><button class="btn filter__btn"><svg>
 						<use xlink:href="<?=LAYOUT_DIR?>assets/img/sprite.svg#filter"></use>
 					</svg>Фильтр</button>
@@ -225,6 +256,10 @@ $idBrand = GetIDByCode($arResult["VARIABLES"]["ELEMENT_CODE"],$arParams["IBLOCK_
                     "FILE_404" => $arParams["FILE_404"],
                     "INCLUDE_IBLOCK_INTO_CHAIN" => "N",
                     "ADD_SECTIONS_CHAIN" => "N",
+                    // При включённой посадке прежний текст о бренде не выводим: его заменило
+                    // вступление посадки. Компонент всё равно нужен — он ставит title,
+                    // description, canonical и 404 для несуществующего бренда.
+                    "HIDE_TEXT" => $landingOn ? "Y" : "N",
                     "ACTIVE_DATE_FORMAT" => $arParams["DETAIL_ACTIVE_DATE_FORMAT"],
                     "CACHE_TYPE" => $arParams["CACHE_TYPE"],
                     "CACHE_TIME" => $arParams["CACHE_TIME"],
@@ -254,5 +289,6 @@ $idBrand = GetIDByCode($arResult["VARIABLES"]["ELEMENT_CODE"],$arParams["IBLOCK_
                 ],
                 $component
             );?>
+        <?if ($catalogPos !== "bottom"):?><?=$landingHtml?><?endif;?>
     </div>
 </section>

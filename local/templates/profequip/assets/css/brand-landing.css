@@ -1,0 +1,632 @@
+/*
+ * Посадка бренда (/brends/<код>/) — компонент custom:brand.landing.
+ * Оформление по утверждённому шаблону из задачи Б24 №9773
+ * (PROFEQUIP-brand-article-template.html). Все правила ограничены .bl,
+ * чтобы не задевать остальной сайт; свои свойства — с префиксом --bl-.
+ */
+
+.bl {
+    --bl-ink: #171b27;
+    --bl-navy: #1b2053;
+    --bl-navy-light: #202e65;
+    --bl-muted: #525a6e;
+    --bl-line: #dce1ea;
+    --bl-accent: #0d8099;
+    --bl-teal: #55d8db;
+    --bl-on-dark: #e1e6f6;
+    --bl-dark: radial-gradient(ellipse at 100% 0%, #214d70 0%, transparent 36%),
+        linear-gradient(120deg, var(--bl-navy), var(--bl-navy-light));
+
+    color: var(--bl-ink);
+    font: 500 16px/1.65 'Onest', 'Segoe UI', Arial, sans-serif;
+}
+
+.bl *,
+.bl *::before,
+.bl *::after {
+    box-sizing: border-box;
+}
+
+.bl img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.bl h1,
+.bl h2,
+.bl h3 {
+    margin: 0;
+    font-weight: 400;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.07;
+    letter-spacing: -0.028em;
+}
+
+.bl p {
+    margin: 0;
+}
+
+.bl a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+}
+
+.bl button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.bl [hidden] {
+    display: none !important;
+}
+
+.bl button:focus-visible,
+.bl a:focus-visible,
+.bl summary:focus-visible,
+.bl [role='tabpanel']:focus-visible {
+    outline: 3px solid var(--bl-accent);
+    outline-offset: 4px;
+}
+
+.bl [id]:not(dialog) {
+    scroll-margin-top: 24px;
+}
+
+/* кнопка-действие */
+.bl .bl-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 15px;
+    border-radius: 4px;
+    background: var(--bl-accent);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.bl .bl-action:hover,
+.bl .bl-action:focus {
+    background: #086781;
+    color: #fff;
+}
+
+.bl-hero .bl-action:focus-visible,
+.bl-cta .bl-action:focus-visible,
+.bl-adv summary:focus-visible {
+    outline-color: var(--bl-teal);
+}
+
+/* ------------------------------------------------------------------ первый экран */
+.bl-hero {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    overflow: hidden;
+    margin-bottom: 54px;
+    border-radius: 8px;
+    background: var(--bl-dark);
+    color: #fff;
+}
+
+.bl-hero--no-photo {
+    grid-template-columns: 1fr;
+}
+
+.bl-hero__copy {
+    align-self: center;
+    padding: clamp(26px, 3.2vw, 44px);
+}
+
+.bl-hero__title {
+    font-size: clamp(2.35rem, 4.15vw, 3.65rem);
+    text-wrap: balance;
+}
+
+.bl-hero__lead {
+    max-width: 40ch;
+    margin: 20px 0 22px;
+    color: var(--bl-on-dark);
+}
+
+.bl-hero__media {
+    position: relative;
+    margin: 0;
+}
+
+.bl-hero__media img {
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+}
+
+.bl-hero__media figcaption {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 3px 11px;
+    background: var(--bl-navy);
+    color: #fff;
+    font-size: 0.76rem;
+}
+
+/* ------------------------------------------------------------------ вступление */
+.bl-intro {
+    display: grid;
+    grid-template-columns: minmax(124px, 190px) minmax(0, 76ch);
+    gap: clamp(24px, 5vw, 68px);
+    align-items: center;
+    max-width: 1015px;
+    margin: 0 auto 58px;
+}
+
+.bl-intro__logo {
+    width: 100%;
+    max-width: 190px;
+    mix-blend-mode: multiply;
+}
+
+.bl-intro__name {
+    align-self: center;
+    color: var(--bl-navy);
+    font-family: Georgia, serif;
+    font-size: 1.55rem;
+}
+
+.bl-intro__copy p {
+    margin-bottom: 12px;
+}
+
+.bl-intro__copy p:first-child {
+    color: var(--bl-navy);
+    font-size: 1.2rem;
+}
+
+.bl-intro__copy p:last-child {
+    margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------------ секции */
+.bl-section {
+    margin: 0 0 64px;
+}
+
+.bl .bl-section__title {
+    font-size: clamp(2rem, 4.3vw, 3.55rem);
+}
+
+.bl-section__lead {
+    max-width: 75ch;
+    margin: 13px 0 25px;
+    color: var(--bl-muted);
+}
+
+/* вкладки категорий и серий */
+.bl-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.bl .bl-tab {
+    min-height: 44px;
+    padding: 7px 15px;
+    border: 1px solid var(--bl-line);
+    border-radius: 5px;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.bl .bl-tab[aria-selected='true'] {
+    border-color: var(--bl-navy);
+    background: var(--bl-navy);
+    color: #fff;
+}
+
+.bl .bl-tab:not([aria-selected='true']):hover {
+    border-color: var(--bl-accent);
+    color: var(--bl-accent);
+}
+
+.bl-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 13px;
+    padding: 14px 0 5px;
+    border-top: 1px solid var(--bl-line);
+}
+
+.bl-picker .bl-tab {
+    min-height: 42px;
+    background: #fff;
+}
+
+/* серия: фото + описание */
+.bl-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--bl-line);
+    background: #fff;
+}
+
+.bl-feature--no-photo {
+    grid-template-columns: 1fr;
+}
+
+.bl-feature__media {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+}
+
+.bl-feature__media img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.bl .bl-zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.bl-feature__media figcaption {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    padding: 2px 8px;
+    background: var(--bl-navy);
+    color: #fff;
+    font-size: 0.73rem;
+    pointer-events: none;
+}
+
+.bl-feature__copy {
+    align-self: center;
+    padding: clamp(20px, 4.5vw, 46px);
+}
+
+.bl .bl-feature__copy h3 {
+    font-size: clamp(1.75rem, 3vw, 2.65rem);
+}
+
+.bl-feature__copy p {
+    margin: 11px 0;
+    color: var(--bl-muted);
+}
+
+.bl-feature__place {
+    padding-top: 11px;
+    border-top: 1px solid var(--bl-line);
+    font-size: 0.92rem;
+}
+
+/* ------------------------------------------------------------------ карточки */
+.bl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.bl-card {
+    border: 1px solid var(--bl-line);
+    background: #fff;
+}
+
+.bl-card summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+}
+
+.bl-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.bl-card img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.bl-card__copy {
+    display: block;
+    padding: 15px 18px;
+}
+
+.bl-card__copy strong {
+    display: block;
+    line-height: 1.25;
+}
+
+.bl-card__copy span {
+    display: block;
+    color: var(--bl-muted);
+    font-size: 0.88rem;
+}
+
+.bl-card__copy .bl-card__more {
+    margin-top: 5px;
+    color: var(--bl-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.19em;
+}
+
+.bl-card details[open] .bl-card__more {
+    display: none;
+}
+
+.bl-card details > p {
+    margin: 0;
+    padding: 0 18px 14px;
+    color: var(--bl-muted);
+    font-size: 0.91rem;
+}
+
+/* ------------------------------------------------------------------ преимущества */
+.bl-adv {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+    padding: clamp(22px, 4vw, 44px);
+    border-radius: 8px;
+    background: var(--bl-dark);
+    color: #fff;
+}
+
+.bl-adv .bl-section__lead {
+    color: var(--bl-on-dark);
+}
+
+.bl-adv__list details {
+    margin-bottom: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.bl-adv__list details:last-child {
+    margin-bottom: 0;
+}
+
+.bl-adv__list summary {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    list-style: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bl-adv__list summary::-webkit-details-marker {
+    display: none;
+}
+
+.bl-adv__list summary::after {
+    content: '+';
+    color: var(--bl-teal);
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.bl-adv__list details[open] summary {
+    border-radius: 4px 4px 0 0;
+    background: #e4e8f5;
+    color: var(--bl-navy);
+}
+
+.bl-adv__list details[open] summary::after {
+    content: '\2212';
+    color: #00677d;
+}
+
+.bl-adv__list p {
+    padding: 11px 13px 13px;
+    color: var(--bl-on-dark);
+}
+
+/* ------------------------------------------------------------------ где используют */
+.bl-use {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.bl-use__item {
+    padding-top: 12px;
+    border-top: 1px solid var(--bl-line);
+}
+
+.bl .bl-use__item h3 {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    letter-spacing: normal;
+}
+
+.bl-use__item p {
+    margin-top: 6px;
+    color: var(--bl-muted);
+    font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------------------ финальный блок */
+.bl-cta {
+    margin-bottom: 20px;
+    padding: clamp(23px, 4vw, 45px);
+    border-radius: 8px;
+    background: var(--bl-dark);
+    color: #fff;
+}
+
+.bl .bl-cta .bl-section__title {
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+}
+
+.bl-cta p {
+    margin: 9px 0 19px;
+    color: var(--bl-on-dark);
+}
+
+.bl-foot {
+    padding-bottom: 24px;
+    color: var(--bl-muted);
+    font-size: 0.82rem;
+}
+
+/* ------------------------------------------------------------------ просмотр фото */
+.bl-viewer {
+    width: min(900px, calc(100% - 28px));
+    max-width: none;
+    max-height: calc(100% - 28px);
+    padding: 12px;
+    border: 0;
+    background: #fff;
+}
+
+.bl-viewer::backdrop {
+    background: rgba(16, 22, 45, 0.9);
+}
+
+.bl-viewer figure {
+    margin: 0;
+}
+
+.bl-viewer img {
+    max-height: 73vh;
+    object-fit: contain;
+    background: #151a37;
+}
+
+.bl-viewer__bar {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 0;
+}
+
+.bl-viewer__bar button {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--bl-line);
+    background: #fff;
+}
+
+/* ------------------------------------------------------------------ адаптив */
+@media (max-width: 1100px) {
+    .bl-hero {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 940px) {
+    .bl-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .bl-hero__media img {
+        min-height: 0;
+        aspect-ratio: 3 / 2;
+    }
+}
+
+@media (max-width: 780px) {
+    .bl-feature,
+    .bl-adv {
+        grid-template-columns: 1fr;
+    }
+
+    .bl-grid,
+    .bl-use {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bl-adv {
+        gap: 10px;
+    }
+
+    .bl-section {
+        margin-bottom: 46px;
+    }
+
+    .bl-intro {
+        margin-bottom: 37px;
+    }
+}
+
+@media (max-width: 570px) {
+    .bl-intro {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .bl-intro__logo {
+        max-width: 125px;
+    }
+
+    .bl-intro__copy p:first-child {
+        font-size: 1.07rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .bl-grid,
+    .bl-use {
+        grid-template-columns: 1fr;
+    }
+
+    .bl-hero__copy {
+        padding: 24px;
+    }
+
+    .bl .bl-tab {
+        padding-inline: 9px;
+    }
+
+    .bl-card__copy {
+        padding: 11px 14px;
+    }
+}
+
+/*
+ * Окружение посадки на странице бренда (классы страницы, не компонента):
+ * хлебные крошки без прежнего H1 и заголовок над каталогом бренда.
+ */
+.brand--landing .title-block--crumbs-only {
+    margin-bottom: 18px;
+}
+
+.brand--landing .title-block--crumbs-only .title-block__title {
+    display: none;
+}
+
+.brand__catalog-head {
+    margin: 0 0 24px;
+}
+
+.brand__catalog-title {
+    margin: 0;
+    color: #1b2053;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+}
+
+.brand__catalog-lead {
+    max-width: 75ch;
+    margin: 12px 0 0;
+    color: #525a6e;
+}

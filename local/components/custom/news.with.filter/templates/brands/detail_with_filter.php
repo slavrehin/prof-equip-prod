@@ -14,6 +14,22 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED!==true){die();}
 $this->setFrameMode(true);
 $idBrand = GetIDByCode($arResult["VARIABLES"]["ELEMENT_CODE"],$arParams["IBLOCK_ID"]);
 
+// Страница фильтра бренда — технический список товаров, посадка на ней не выводится.
+// Но если у бренда есть посадка, прежний текст о бренде под каталогом не показываем:
+// он живёт на самой посадке (см. detail.php).
+$landingOn = is_array($landing = $APPLICATION->IncludeComponent(
+    "custom:brand.landing",
+    "",
+    [
+        "BRAND_CODE" => $arResult["VARIABLES"]["ELEMENT_CODE"],
+        "IBLOCK_ID" => $arParams["IBLOCK_ID"],
+        "CACHE_TIME" => 3600,
+        "DATA_ONLY" => "Y",
+        "SET_TITLE" => "N",
+    ],
+    $component
+)) && !empty($landing["active"]);
+
 // SEO умного фильтра брендов: в отличие от /product-category/ (см.
 // components/bitrix/catalog/catalog/section.php), для страниц бренда нет
 // размеченных посадочных комбинаций фильтра — любой URL вида
@@ -233,6 +249,7 @@ if (trim((string)($_REQUEST["SMART_FILTER_PATH"] ?? '')) !== '') {
                     "SHOW_404" => $arParams["SHOW_404"],
                     "FILE_404" => $arParams["FILE_404"],
                     "INCLUDE_IBLOCK_INTO_CHAIN" => "N",
+                    "HIDE_TEXT" => $landingOn ? "Y" : "N",
                     "ADD_SECTIONS_CHAIN" => $arParams["ADD_SECTIONS_CHAIN"],
                     "ACTIVE_DATE_FORMAT" => $arParams["DETAIL_ACTIVE_DATE_FORMAT"],
                     "CACHE_TYPE" => $arParams["CACHE_TYPE"],

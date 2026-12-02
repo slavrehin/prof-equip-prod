@@ -8,6 +8,9 @@
  * Читает данные компонент local/components/custom/direction.landing через profequip_LandingDecode().
  *
  * Подключается из init.php. Новое направление: profequip_LandingEnsureDirectionProps($iblockId).
+ *
+ * Тем же типом свойства рисуются посадки брендов (свойства BLAND_* инфоблока «Бренды») —
+ * их схема в include/brand_landing_editor.php, обе собирает profequip_LandingSchemaAll().
  */
 
 use Bitrix\Main\Loader;
@@ -369,10 +372,24 @@ function profequip_LandingDirectionBlocks(): array
     ];
 }
 
+/**
+ * Все схемы, которые рисует этот редактор: лендинги направлений (LAND_*) и посадки брендов
+ * (BLAND_*, brand_landing_editor.php). Свойства создаются по своей схеме каждое на своём
+ * инфоблоке, поэтому пересечься они не могут.
+ */
+function profequip_LandingSchemaAll(): array
+{
+    $schema = profequip_LandingSchema();
+    if (function_exists('profequip_BrandLandingSchema')) {
+        $schema += profequip_BrandLandingSchema();
+    }
+    return $schema;
+}
+
 /** Схема свойства для конкретного направления (инфоблока): только его блоки и поля. Для редактора в админке. */
 function profequip_LandingSchemaFor(string $propCode, int $iblockId): ?array
 {
-    $schema = profequip_LandingSchema()[$propCode] ?? null;
+    $schema = profequip_LandingSchemaAll()[$propCode] ?? null;
     if (!$schema || $iblockId <= 0) {
         return $schema;
     }
@@ -398,7 +415,7 @@ function profequip_LandingSchemaFor(string $propCode, int $iblockId): ?array
 /** JSON из свойства → нормализованный массив (для компонента). Пустой массив, если данных нет. */
 function profequip_LandingDecode($raw, string $propCode): array
 {
-    $schema = profequip_LandingSchema()[$propCode] ?? null;
+    $schema = profequip_LandingSchemaAll()[$propCode] ?? null;
     if (!$schema) {
         return [];
     }
@@ -574,7 +591,7 @@ class ProfequipLandingCards
 
     public static function ConvertToDB($arProperty, $value)
     {
-        $schema = profequip_LandingSchema()[$arProperty['CODE'] ?? ''] ?? null;
+        $schema = profequip_LandingSchemaAll()[$arProperty['CODE'] ?? ''] ?? null;
         $raw = $value['VALUE'] ?? '';
         if (!$schema || $raw === '' || $raw === null) {
             return ['VALUE' => ''];

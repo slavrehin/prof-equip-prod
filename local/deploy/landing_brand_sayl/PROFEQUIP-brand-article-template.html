@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Статья о бренде | ПРОФЭКВИП</title>
+<style>
+:root{--ink:#171b27;--navy:#1b2053;--navy-light:#202e65;--paper:#fff;--muted:#525a6e;--line:#dce1ea;--accent:#0d8099;--teal-light:#55d8db;--on-dark:#e1e6f6;--dark-panel:radial-gradient(ellipse at 100% 0%,#214d70 0%,transparent 36%),linear-gradient(120deg,var(--navy),var(--navy-light));--max:1180px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.wordmark{color:var(--navy);font-weight:800;letter-spacing:.08em;font-size:16px;text-decoration:none}
+.top a:last-child{color:var(--accent);font-size:.85rem}
+.hero{display:grid;grid-template-columns:2fr 3fr;background:var(--dark-panel);color:#fff;margin:24px auto 0;border-radius:8px;overflow:hidden}
+.hero-copy{padding:clamp(26px,3.2vw,44px);align-self:center}
+.hero h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.07;letter-spacing:-.028em;margin:0}
+.hero h1{font-size:clamp(2.35rem,4.15vw,3.65rem);text-wrap:balance}
+.hero p{color:var(--on-dark);font-size:1rem;margin:20px 0 22px;max-width:40ch}
+.hero img{height:100%;min-height:420px;object-fit:cover}
+.hero figure{margin:0;position:relative}
+.hero figcaption{position:absolute;right:12px;bottom:12px;background:var(--navy);color:#fff;font-size:.76rem;padding:3px 11px}
+.action{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;border-radius:4px}
+.action:hover{background:#086781}
+.hero .action:focus-visible,.cta .action:focus-visible,.adv summary:focus-visible{outline-color:var(--teal-light)}
+section[id]{scroll-margin-top:24px}
+.intro{display:grid;grid-template-columns:minmax(124px,190px) minmax(0,76ch);align-items:center;gap:clamp(24px,5vw,68px);max-width:1015px;margin:54px auto 58px}
+.intro-logo{width:100%;max-width:190px;mix-blend-mode:multiply}
+.intro-copy p{margin:0 0 12px}
+.intro-copy p:first-child{color:var(--navy);font-size:1.2rem}
+.intro-copy p:last-child{margin-bottom:0}
+.section{margin:0 auto 64px}
+.section h2{font-size:clamp(2rem,4.3vw,3.55rem)}
+.section .lead{margin:13px 0 25px;color:var(--muted);max-width:75ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.tab,.series-picker button{min-height:44px;padding:7px 15px;border:1px solid var(--line);background:transparent;border-radius:5px;font-size:.9rem;font-weight:650}
+.tab[aria-selected="true"],.series-picker [aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab:not([aria-selected="true"]):hover,.series-picker button:not([aria-selected="true"]):hover{border-color:var(--accent);color:var(--accent)}
+.series-picker{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 5px;margin:0 0 13px;border-top:1px solid var(--line)}
+.series-picker button{min-height:42px;background:#fff}
+.feature{display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid var(--line)}
+.feature-media{margin:0;position:relative;min-width:0}
+.feature-media img{aspect-ratio:3/2;object-fit:cover}
+.feature-media button{display:block;width:100%;border:0;background:none;padding:0}
+.feature-media figcaption{position:absolute;bottom:8px;left:10px;background:var(--navy);color:#fff;padding:2px 8px;font-size:.73rem;pointer-events:none}
+.feature-copy{align-self:center;padding:clamp(20px,4.5vw,46px)}
+h3{font-size:1.35rem;line-height:1.25;margin:0}
+.feature-copy h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.75rem,3vw,2.65rem)}
+.feature-copy p{margin:11px 0;color:var(--muted)}
+.feature-copy p:last-child{border-top:1px solid var(--line);padding-top:11px;font-size:.92rem}
+.buffer{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.buffer article{background:white;border:1px solid var(--line)}
+.buffer article summary{display:block;cursor:pointer;list-style:none}
+.buffer article summary::-webkit-details-marker{display:none}
+.buffer article img{aspect-ratio:3/2;object-fit:cover}
+.card-copy{padding:15px 18px}
+.card-copy strong{display:block;line-height:1.25}
+.card-copy span{display:block;color:var(--muted);font-size:.88rem}
+.buffer details p{padding:0 18px 14px;margin:0;font-size:.91rem;color:var(--muted)}
+.card-copy .open-caption{color:var(--accent);text-decoration:underline;text-underline-offset:.19em;margin-top:5px}
+.buffer details[open] .open-caption{display:none}
+.advantages{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;background:var(--dark-panel);color:#fff;border-radius:8px;padding:clamp(22px,4vw,44px)}
+.advantages .lead{color:var(--on-dark)}
+.adv details{background:#ffffff09;border:1px solid #ffffff26;border-radius:5px;margin-bottom:7px}
+.adv details:last-child{margin-bottom:0}
+.adv summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 13px;font-weight:700}
+.adv summary::-webkit-details-marker{display:none}
+.adv summary::after{content:"+";color:var(--teal-light);font-size:1.25rem;line-height:1}
+.adv details[open] summary{background:#e4e8f5;color:var(--navy);border-radius:4px 4px 0 0}
+.adv details[open] summary::after{content:"−"}
+.adv details[open] summary::after{color:#00677d}
+.adv p{margin:0;padding:11px 13px 13px;color:var(--on-dark)}
+.usage{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.usage div{border-top:1px solid var(--line);padding-top:12px}
+.usage p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.cta{background:var(--dark-panel);color:white;padding:clamp(23px,4vw,45px);margin-bottom:20px;border-radius:8px}
+.cta h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.cta p{margin:9px 0 19px;color:var(--on-dark)}
+.foot{color:var(--muted);font-size:.82rem;padding:0 0 24px}
+dialog{border:0;background:white;padding:12px;width:min(900px,calc(100% - 28px));max-width:none;max-height:calc(100% - 28px)}
+dialog::backdrop{background:#10162de6}
+dialog figure{margin:0}
+dialog img{max-height:73vh;object-fit:contain;background:#151a37}
+.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:8px 0 0}
+.dialog-bar button{min-height:44px;padding:6px 10px;border:1px solid var(--line);background:#fff}
+@media(max-width:940px){.hero{grid-template-columns:1fr}.hero img{min-height:0;aspect-ratio:3/2}}
+@media(max-width:780px){.wrap{width:calc(100% - 28px)}.feature,.advantages{grid-template-columns:1fr}.hero{margin-top:14px}.buffer,.usage{grid-template-columns:repeat(2,1fr)}.advantages{gap:10px}.section{margin-bottom:46px}.intro{margin-top:27px;margin-bottom:37px}}
+@media(max-width:570px){.intro{grid-template-columns:1fr;gap:14px}.intro-logo{max-width:125px}.intro-copy p:first-child{font-size:1.07rem}}
+@media(max-width:500px){.buffer,.usage{grid-template-columns:1fr}.hero-copy{padding:24px}.tab,.series-picker button{padding-inline:9px}.top .wrap{min-height:51px}.card-copy{padding:11px 14px}}
+
+.hero-placeholder{min-height:420px;display:grid;place-items:center;background:#e9edf6;color:var(--navy);text-align:center;padding:24px}
+.hero figure[hidden],.feature-media[hidden]{display:none}
+.feature.no-photo{grid-template-columns:1fr}
+.brand-placeholder{align-self:center;color:var(--navy);font-family:Georgia,serif;font-size:1.55rem}
+@media(max-width:940px){.hero-placeholder{min-height:185px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="wordmark" href="https://prof-equip.ru/">ПРОФЭКВИП</a><a href="https://prof-equip.ru/">Каталог оборудования ↗</a></div></header>
+
+<main id="article"></main>
+<dialog id="viewer" aria-label="Увеличенное изображение"><figure><img id="viewer-photo" alt=""><div class="dialog-bar"><figcaption id="viewer-caption"></figcaption><form method="dialog"><button>Закрыть</button></form></div></figure></dialog>
+
+<!--
+ШАБЛОН ПРОФЭКВИП. Для новой статьи отредактируйте только блок brand-data.
+Укажите пути к фотографиям, например images/brand-hero.webp, или вставьте полные HTTPS-адреса.
+Если страница должна работать одним файлом офлайн, укажите изображения в формате data:image.
+Каждое изображение задаётся полями src и alt. Неиспользуемые groups, cards, advantages
+и use можно оставить пустыми. Для новой статьи сохраните копию файла под её именем.
+-->
+<script id="brand-data" type="application/json">
+{
+  "brand": "Название бренда",
+  "title": "Оборудование бренда для профессиональной кухни",
+  "lead": "В одном предложении объясните, для чего используют оборудование бренда.",
+  "hero": {"src": "", "alt": "", "caption": ""},
+  "logo": {"src": "", "alt": "Логотип бренда"},
+  "intro": [
+    "Кратко представьте производителя и обозначьте ассортимент, который рассматривается в статье.",
+    "При необходимости добавьте один абзац о других направлениях бренда."
+  ],
+  "seriesTitle": "Серии оборудования",
+  "seriesLead": "Выберите категорию и серию, чтобы посмотреть фото и описание.",
+  "groups": [
+    {"name": "Категория 1", "series": [
+      {"name": "Серия 1", "photo": {"src": "", "alt": ""}, "description": "Назначение и особенности серии.", "placement": "Где устанавливают оборудование."},
+      {"name": "Серия 2", "photo": {"src": "", "alt": ""}, "description": "Назначение и особенности серии.", "placement": "Где устанавливают оборудование."}
+    ]},
+    {"name": "Категория 2", "series": [
+      {"name": "Серия 3", "photo": {"src": "", "alt": ""}, "description": "Назначение и особенности серии.", "placement": "Где устанавливают оборудование."}
+    ]}
+  ],
+  "cardsTitle": "Оборудование и конфигурации",
+  "cardsLead": "Добавьте сюда самостоятельные модели, комплектации или сценарии установки.",
+  "cards": [
+    {"name": "Модель или конфигурация", "caption": "Краткое назначение", "photo": {"src": "", "alt": ""}, "description": "Описание, которое раскрывается в карточке."}
+  ],
+  "advantagesTitle": "Преимущества оборудования",
+  "advantagesLead": "Что меняется для гостей и персонала при выборе подходящей модели.",
+  "advantages": [
+    {"name": "Установка", "description": "Укажите варианты установки и ограничения, которые влияют на выбор."},
+    {"name": "Работа и обслуживание", "description": "Опишите, какие конструктивные решения влияют на повседневную работу."}
+  ],
+  "useTitle": "Где используют оборудование",
+  "use": [
+    {"name": "Рестораны и кафе", "description": "Пример применения оборудования в ресторане или кафе."},
+    {"name": "Отели", "description": "Пример применения оборудования в гостинице."}
+  ],
+  "cta": {
+    "title": "Подобрать оборудование",
+    "description": "Подберём технику с учётом меню, планировки и формата обслуживания.",
+    "label": "Перейти в каталог ПРОФЭКВИП ↗",
+    "url": "https://prof-equip.ru/"
+  },
+  "imageNote": ""
+}
+</script>
+<script>
+const data = JSON.parse(document.querySelector('#brand-data').textContent);
+const main = document.querySelector('#article');
+const viewer = document.querySelector('#viewer');
+let openedBy;
+
+function el(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value) node.textContent = value;
+  return node;
+}
+function img(photo) {
+  const node = el('img');
+  node.src = photo.src;
+  node.alt = photo.alt || '';
+  return node;
+}
+function link(label, href) {
+  const node = el('a', 'action', label);
+  node.href = href;
+  return node;
+}
+function section(id, title, lead) {
+  const node = el('section', 'section');
+  node.id = id;
+  node.append(el('h2', '', title));
+  if (lead) node.append(el('p', 'lead', lead));
+  return node;
+}
+function disclosure(name, description, open = false) {
+  const details = el('details');
+  details.open = open;
+  details.append(el('summary', '', name), el('p', '', description));
+  return details;
+}
+function showPhoto(photo, title, trigger) {
+  const target = document.querySelector('#viewer-photo');
+  target.src = photo.src;
+  target.alt = photo.alt || title;
+  document.querySelector('#viewer-caption').textContent = title;
+  openedBy = trigger;
+  viewer.showModal();
+}
+viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+viewer.addEventListener('close', () => openedBy?.focus());
+
+function renderTabs(container, items, active, prefix, panel, select) {
+  container.replaceChildren(...items.map((item, index) => {
+    const tab = el('button', 'tab', item.name);
+    tab.type = 'button';
+    tab.id = prefix + index;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    tab.setAttribute('aria-selected', index === active);
+    tab.tabIndex = index === active ? 0 : -1;
+    tab.addEventListener('click', () => select(index, true));
+    tab.addEventListener('keydown', event => {
+      const next = {
+        ArrowLeft: (index + items.length - 1) % items.length,
+        ArrowRight: (index + 1) % items.length,
+        Home: 0,
+        End: items.length - 1
+      }[event.key];
+      if (next !== undefined) {
+        event.preventDefault();
+        select(next, true);
+      }
+    });
+    return tab;
+  }));
+  panel.setAttribute('aria-labelledby', prefix + active);
+}
+function tabList(className, label) {
+  const node = el('div', className);
+  node.setAttribute('role', 'tablist');
+  node.setAttribute('aria-label', label);
+  return node;
+}
+function tabPanel(id, className) {
+  const node = el('div', className);
+  node.id = id;
+  node.tabIndex = 0;
+  node.setAttribute('role', 'tabpanel');
+  return node;
+}
+
+document.title = data.title + ' | ПРОФЭКВИП';
+const groups = (data.groups || []).filter(group => group.series?.length);
+const hero = el('section', 'wrap hero');
+const heroCopy = el('div', 'hero-copy');
+heroCopy.append(el('h1', '', data.title), el('p', '', data.lead));
+if (groups.length) heroCopy.append(link('Смотреть серии ↓', '#series'));
+hero.append(heroCopy);
+if (data.hero?.src) {
+  const figure = el('figure');
+  figure.append(img(data.hero));
+  if (data.hero.caption) figure.append(el('figcaption', '', data.hero.caption));
+  hero.append(figure);
+} else {
+  hero.append(el('div', 'hero-placeholder', 'Фото для обложки'));
+}
+main.append(hero);
+
+const wrap = el('div', 'wrap');
+main.append(wrap);
+if (data.intro?.length) {
+  const intro = el('div', 'intro');
+  const copy = el('div', 'intro-copy');
+  for (const paragraph of data.intro) copy.append(el('p', '', paragraph));
+  if (data.logo?.src) {
+    const logo = img(data.logo);
+    logo.className = 'intro-logo';
+    intro.append(logo);
+  } else {
+    intro.append(el('div', 'brand-placeholder', data.brand));
+  }
+  intro.append(copy);
+  wrap.append(intro);
+}
+if (groups.length) {
+  const block = section('series', data.seriesTitle, data.seriesLead);
+  const categories = tabList('tabs', 'Категории оборудования');
+  const categoryPanel = tabPanel('category-panel');
+  const series = tabList('series-picker', 'Серии оборудования');
+  const seriesPanel = tabPanel('series-panel', 'feature');
+  categoryPanel.append(series, seriesPanel);
+  block.append(categories, categoryPanel);
+  wrap.append(block);
+  function selectCategory(index, focus) {
+    const entries = groups[index].series;
+    function selectSeries(active, focusSeries) {
+      const item = entries[active];
+      renderTabs(series, entries, active, 'serie-', seriesPanel, selectSeries);
+      seriesPanel.replaceChildren();
+      seriesPanel.classList.toggle('no-photo', !item.photo?.src);
+      if (item.photo?.src) {
+        const figure = el('figure', 'feature-media');
+        const button = el('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Увеличить изображение ' + item.name);
+        button.append(img(item.photo));
+        button.addEventListener('click', () => showPhoto(item.photo, item.name, button));
+        figure.append(button, el('figcaption', '', item.name));
+        seriesPanel.append(figure);
+      }
+      const copy = el('div', 'feature-copy');
+      copy.append(el('h3', '', item.name), el('p', '', item.description));
+      if (item.placement) copy.append(el('p', '', 'Где поставить: ' + item.placement));
+      seriesPanel.append(copy);
+      if (focusSeries) series.children[active].focus();
+    }
+    renderTabs(categories, groups, index, 'category-', categoryPanel, selectCategory);
+    selectSeries(0);
+    if (focus) categories.children[index].focus();
+  }
+  selectCategory(0);
+}
+if (data.cards?.length) {
+  const block = section('cards', data.cardsTitle, data.cardsLead);
+  const grid = el('div', 'buffer');
+  for (const card of data.cards) {
+    const item = el('article');
+    const details = el('details');
+    const summary = el('summary');
+    if (card.photo?.src) summary.append(img(card.photo));
+    const copy = el('div', 'card-copy');
+    copy.append(el('strong', '', card.name), el('span', '', card.caption), el('span', 'open-caption', 'Подробнее'));
+    summary.append(copy);
+    details.append(summary, el('p', '', card.description));
+    item.append(details);
+    grid.append(item);
+  }
+  block.append(grid);
+  wrap.append(block);
+}
+if (data.advantages?.length) {
+  const block = section('advantages', data.advantagesTitle, data.advantagesLead);
+  block.classList.add('advantages');
+  const heading = el('div');
+  heading.append(...block.children);
+  const details = el('div', 'adv');
+  data.advantages.forEach((item, index) => details.append(disclosure(item.name, item.description, index === 0)));
+  block.append(heading, details);
+  wrap.append(block);
+}
+if (data.use?.length) {
+  const block = section('use', data.useTitle);
+  const list = el('div', 'usage');
+  for (const item of data.use) {
+    const card = el('div');
+    card.append(el('h3', '', item.name), el('p', '', item.description));
+    list.append(card);
+  }
+  block.append(list);
+  wrap.append(block);
+}
+if (data.cta?.url) {
+  const cta = el('section', 'cta');
+  cta.append(el('h2', '', data.cta.title), el('p', '', data.cta.description), link(data.cta.label, data.cta.url));
+  wrap.append(cta);
+}
+if (data.imageNote) wrap.append(el('p', 'foot', data.imageNote));
+</script>
+</body>
+</html>

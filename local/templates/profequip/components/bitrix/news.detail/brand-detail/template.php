@@ -13,6 +13,13 @@ if (!defined("B_PROLOG_INCLUDED") || B_PROLOG_INCLUDED !== true) die();
 /** @var CBitrixComponent $component */
 $this->setFrameMode(true);
 
+// Посадка бренда (custom:brand.landing) показывает своё вступление с логотипом, поэтому при
+// включённой посадке прежний текст о бренде не выводится. SEO-поля, canonical и 404 ставит
+// сам компонент bitrix:news.detail, поэтому его вызов остаётся.
+if (($arParams['HIDE_TEXT'] ?? 'N') === 'Y') {
+    return;
+}
+
         // Получаем картинку
         $picture = $arResult['PROPERTIES']['LOGO']['VALUE'];
         if (!$picture) {
