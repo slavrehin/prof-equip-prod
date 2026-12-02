@@ -123,6 +123,8 @@ foreach ($data['products'] as $p) {
         if (trim((string) $v) === '') { throw new RuntimeException("{$p['slug']}: пустое значение $code"); }
     }
     if (trim($p['title']) === '' || trim($p['detail_html']) === '') { throw new RuntimeException("{$p['slug']}: пустые тексты"); }
+    if (trim($p['seo']['title'] ?? '') === '' || trim($p['seo']['description'] ?? '') === '') { throw new RuntimeException("{$p['slug']}: нет SEO title/description"); }
+    if (mb_strlen($p['seo']['description']) > 300) { throw new RuntimeException("{$p['slug']}: meta_description длиннее 300"); }
 }
 
 $log = ['site' => $_SERVER['SERVER_NAME'], 'started' => date('c'), 'created' => [], 'updated' => []];
@@ -199,15 +201,23 @@ foreach ($data['products'] as $p) {
     \CIBlockElement::SetPropertyValuesEx($id, IBLOCK_ID, $values);
     \Bitrix\Iblock\PropertyIndex\Manager::updateElementIndex(IBLOCK_ID, $id);
 
+    // SEO: та же формула, что у остальных товаров каталога (local/deploy/product_meta_2026_11_16/fill.php)
+    $tpl = new \Bitrix\Iblock\InheritedProperty\ElementTemplates(IBLOCK_ID, $id);
+    $tpl->set(['ELEMENT_META_TITLE' => $p['seo']['title'], 'ELEMENT_META_DESCRIPTION' => $p['seo']['description']]);
+    (new \Bitrix\Iblock\InheritedProperty\ElementValues(IBLOCK_ID, $id))->clearValues();
+
     // проверка по базе, а не по коду возврата
     $chk = $DB->Query("SELECT NAME, IBLOCK_SECTION_ID, ACTIVE FROM b_iblock_element WHERE ID=$id")->Fetch();
     $secs = sectionsOf($id);
     $propCnt = (int) $DB->Query("SELECT COUNT(DISTINCT IBLOCK_PROPERTY_ID) c FROM b_iblock_element_property WHERE IBLOCK_ELEMENT_ID=$id")->Fetch()['c'];
     $prodOk = (bool) $DB->Query("SELECT ID FROM b_catalog_product WHERE ID=$id")->Fetch();
+    $seoValues = (new \Bitrix\Iblock\InheritedProperty\ElementValues(IBLOCK_ID, $id))->getValues();
+    $seoOk = trim((string) ($seoValues['ELEMENT_META_TITLE'] ?? '')) === $p['seo']['title']
+        && trim((string) ($seoValues['ELEMENT_META_DESCRIPTION'] ?? '')) === $p['seo']['description'];
     $expected = count($values);
     if ($chk['NAME'] !== $p['title'] || (int) $chk['IBLOCK_SECTION_ID'] !== $sectionId || $secs !== [$sectionId]
-        || $propCnt < $expected || !$prodOk) {
-        throw new RuntimeException("{$p['slug']}: запись не сошлась (раздел {$chk['IBLOCK_SECTION_ID']}, привязки " . implode(',', $secs) . ", свойств $propCnt из $expected, товар " . (int) $prodOk . ')');
+        || $propCnt < $expected || !$prodOk || !$seoOk) {
+        throw new RuntimeException("{$p['slug']}: запись не сошлась (раздел {$chk['IBLOCK_SECTION_ID']}, привязки " . implode(',', $secs) . ", свойств $propCnt из $expected, товар " . (int) $prodOk . ", SEO " . (int) $seoOk . ')');
     }
     echo "$status {$p['slug']} → ID=$id, ACTIVE={$chk['ACTIVE']}, свойств $propCnt\n";
 }

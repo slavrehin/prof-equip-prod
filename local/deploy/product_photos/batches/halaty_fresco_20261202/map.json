@@ -8,7 +8,7 @@
    "img/khalat-dune-3.jpg",
    "img/khalat-dune-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Dune.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop --keep-bg (бежевое изделие: выбеливание фона искажало цвет ткани)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  },
  {
   "name": "Халат двухсторонний Canali, 100% хлопок, белый",
@@ -19,7 +19,7 @@
    "img/khalat-canali-3.jpg",
    "img/khalat-canali-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Canali.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  },
  {
   "name": "Халат двухсторонний Catena, вафельная ткань/велюр, хлопок/полиэстер, белый",
@@ -30,7 +30,7 @@
    "img/khalat-catena-3.jpg",
    "img/khalat-catena-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Catena.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен); превью — предметный кадр (второй в архиве), первый кадр перенесён в галерею"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани); превью — предметный кадр (второй в архиве), сюжетный перенесён в галерею"
  },
  {
   "name": "Халат двухсторонний Francia, 100% полиэстер, белый",
@@ -41,7 +41,7 @@
    "img/khalat-francia-3.jpg",
    "img/khalat-francia-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Francia.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  },
  {
   "name": "Халат вафельный Massoni Leggero, 100% хлопок, серый/белый",
@@ -52,7 +52,7 @@
    "img/khalat-massoni-leggero-3.jpg",
    "img/khalat-massoni-leggero-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Massoni Leggero.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  },
  {
   "name": "Халат Lino, лён/вискоза 50/50, бежевый/песочный",
@@ -63,7 +63,7 @@
    "img/khalat-lino-3.jpg",
    "img/khalat-lino-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Lino.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop --keep-bg (бежевое изделие: выбеливание фона искажало цвет ткани)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  },
  {
   "name": "Халат вафельный Pillola, 100% хлопок, белый",
@@ -74,7 +74,7 @@
    "img/khalat-pillola-3.jpg",
    "img/khalat-pillola-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Pillola.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  },
  {
   "name": "Халат двухсторонний Massoni, вафельная ткань/велюр, 100% хлопок, белый",
@@ -85,7 +85,7 @@
    "img/khalat-massoni-3.jpg",
    "img/khalat-massoni-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Massoni.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  },
  {
   "name": "Халат двухсторонний Privilegio, вафля-махра, 100% хлопок, белый",
@@ -96,6 +96,6 @@
    "img/khalat-privilegio-3.jpg",
    "img/khalat-privilegio-4.jpg"
   ],
-  "source": "фото поставщика из задачи Bitrix24 №9769 (архив «Privilegio.zip», 4 кадра), нормализовано 1200×1200 через site/photos/_scripts/normalize.py с --no-crop (фон выбелен)"
+  "source": "фото поставщика из задачи Bitrix24 №9769 (4 кадра), вписаны в квадрат 1200×1200 через site/photos/_scripts/normalize.py --no-crop --keep-bg: кадрирование и фон оригинала не меняются (выбеливание фона выжигало фактуру белой ткани)"
  }
 ]
