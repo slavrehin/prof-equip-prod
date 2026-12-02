@@ -69,6 +69,16 @@
 	font-display: swap;
 }
 @font-face {
+	font-family: 'Montserrat';
+	src:
+		local('Montserrat SemiBold'),
+		local('Montserrat-SemiBold'),
+		url('@/shared/fonts/Montserrat-SemiBold.woff2') format('woff2');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+@font-face {
 	font-family: 'Roboto';
 	src:
 		local('Roboto Medium'),
