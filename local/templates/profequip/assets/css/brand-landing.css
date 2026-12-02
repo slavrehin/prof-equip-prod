@@ -18,7 +18,7 @@
         linear-gradient(120deg, var(--bl-navy), var(--bl-navy-light));
 
     color: var(--bl-ink);
-    font: 500 16px/1.65 'Onest', 'Segoe UI', Arial, sans-serif;
+    font: 500 16px/1.65 'Segoe UI', Arial, sans-serif;
 }
 
 .bl *,
@@ -120,12 +120,21 @@
     padding: clamp(26px, 3.2vw, 44px);
 }
 
+.bl .bl-hero__kicker {
+    margin: 0 0 14px;
+    color: var(--bl-teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
 .bl-hero__title {
     font-size: clamp(2.35rem, 4.15vw, 3.65rem);
     text-wrap: balance;
 }
 
-.bl-hero__lead {
+.bl .bl-hero__lead {
     max-width: 40ch;
     margin: 20px 0 22px;
     color: var(--bl-on-dark);
@@ -197,7 +206,7 @@
     font-size: clamp(2rem, 4.3vw, 3.55rem);
 }
 
-.bl-section__lead {
+.bl .bl-section__lead {
     max-width: 75ch;
     margin: 13px 0 25px;
     color: var(--bl-muted);
@@ -380,7 +389,7 @@
     color: #fff;
 }
 
-.bl-adv .bl-section__lead {
+.bl .bl-adv .bl-section__lead {
     color: var(--bl-on-dark);
 }
 
@@ -460,6 +469,59 @@
     font-size: 0.95rem;
 }
 
+/* ------------------------------------------------------------------ категории каталога */
+.bl .bl-cats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bl-cats__item {
+    margin: 0;
+}
+
+.bl .bl-cats__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--bl-line);
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bl .bl-cats__link:hover,
+.bl .bl-cats__link:focus-visible {
+    border-color: var(--bl-accent);
+    box-shadow: 0 6px 18px rgba(27, 32, 83, 0.1);
+}
+
+.bl-cats__media {
+    display: block;
+    background: #f4f6fb;
+}
+
+.bl-cats__media img {
+    aspect-ratio: 3 / 2;
+    padding: 10px;
+    object-fit: contain;
+}
+
+.bl-cats__name {
+    display: block;
+    padding: 13px 16px 15px;
+    color: var(--bl-navy);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.bl .bl-cats__link:hover .bl-cats__name {
+    color: var(--bl-accent);
+}
+
 /* ------------------------------------------------------------------ финальный блок */
 .bl-cta {
     margin-bottom: 20px;
@@ -478,7 +540,7 @@
     color: var(--bl-on-dark);
 }
 
-.bl-foot {
+.bl .bl-foot {
     padding-bottom: 24px;
     color: var(--bl-muted);
     font-size: 0.82rem;
@@ -541,6 +603,12 @@
     }
 }
 
+@media (max-width: 1000px) {
+    .bl .bl-cats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 @media (max-width: 780px) {
     .bl-feature,
     .bl-adv {
@@ -584,6 +652,10 @@
     .bl-grid,
     .bl-use {
         grid-template-columns: 1fr;
+    }
+
+    .bl .bl-cats {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .bl-hero__copy {

@@ -5,14 +5,15 @@
    "page": {
     "active": 1,
     "mode": "",
-    "catalog_pos": "bottom",
-    "catalog_title": "Оборудование SAYL в каталоге",
-    "catalog_lead": "Все позиции бренда с фильтром по типу, линейке и стране. Цены — по запросу.",
+    "catalog_pos": "none",
+    "catalog_title": "",
+    "catalog_lead": "",
     "foot": "Интерьерные визуализации созданы по мотивам моделей SAYL из каталога 2026."
    },
    "hero": {
     "active": 1,
-    "title": "Витрины и буфетные станции SAYL",
+    "kicker": "Витрины и буфетные станции",
+    "title": "Sayl",
     "lead": "От десертной витрины на стойке кофейни до линии шведского стола в гостиничном ресторане.",
     "btn": "Смотреть серии ↓",
     "pic_file": "hero.webp",
@@ -42,6 +43,11 @@
    "use": {
     "active": 1,
     "title": "Где используют SAYL"
+   },
+   "cats": {
+    "active": 1,
+    "title": "Оборудование SAYL в каталоге",
+    "lead": "Категории каталога, в которых представлены витрины и буфетные станции SAYL."
    },
    "cta": {
     "active": 1,
@@ -191,6 +197,23 @@
     "text": "Буфетные конфигурации с витринами INTEGRA в холодильном или тепловом исполнении.",
     "pic_alt": "Буфетная витрина INTEGRA с десертами и нишей для посуды",
     "pic_file": "card-integra.webp"
+   }
+  ],
+  "BLAND_CATS": [
+   {
+    "section": "bufetnye-stantsii"
+   },
+   {
+    "section": "vitriny-dlya-sushi"
+   },
+   {
+    "section": "nastolnye-vitriny"
+   },
+   {
+    "section": "neytralnye-vitriny"
+   },
+   {
+    "section": "holodilnye-vitriny"
    }
   ],
   "BLAND_ADV": [

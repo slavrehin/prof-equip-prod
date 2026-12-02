@@ -36,7 +36,8 @@ $setTitle = ($arParams['SET_TITLE'] ?? 'Y') !== 'N';
 // стили со скриптом не подключаются.
 $dataOnly = ($arParams['DATA_ONLY'] ?? 'N') === 'Y';
 
-$empty = ['active' => false, 'catalogPos' => 'top', 'blocks' => [], 'brand' => null];
+$empty = ['active' => false, 'catalogPos' => 'top', 'blocks' => [], 'brand' => null,
+    'series' => [], 'cards' => [], 'cats' => [], 'advantages' => [], 'use' => [], 'foot' => ''];
 
 if ($code === '' || $iblockId <= 0 || !function_exists('profequip_BrandLandingSchema')) {
     $arResult = $empty;
@@ -109,6 +110,37 @@ $build = static function () use ($code, $iblockId): array {
         ];
     }
 
+    // --- категории каталога: название, ссылка и картинка берутся из раздела каталога,
+    //     заполненные поля карточки важнее
+    $cats = [];
+    $catRows = $decode('BLAND_CATS');
+    if ($catRows) {
+        $codes = array_values(array_filter(array_map(static fn($r) => trim((string)($r['section'] ?? '')), $catRows)));
+        $sections = [];
+        $catalogId = (int)GetIBlockIDByCode('catalog');
+        if ($codes && $catalogId) {
+            $rs = \CIBlockSection::GetList(
+                [],
+                ['IBLOCK_ID' => $catalogId, 'CODE' => $codes, 'ACTIVE' => 'Y'],
+                false,
+                ['ID', 'CODE', 'NAME', 'PICTURE', 'DETAIL_PICTURE', 'SECTION_PAGE_URL']
+            );
+            while ($row = $rs->GetNext(true, false)) {
+                $sections[(string)$row['CODE']] = $row;
+            }
+        }
+        foreach ($catRows as $row) {
+            $sec = $sections[trim((string)($row['section'] ?? ''))] ?? null;
+            $title = $str($row, 'title') !== '' ? $str($row, 'title') : (string)($sec['NAME'] ?? '');
+            $url = $str($row, 'url') !== '' ? $str($row, 'url') : (string)($sec['SECTION_PAGE_URL'] ?? '');
+            $picId = $pic($row) ?: (int)($sec['PICTURE'] ?: ($sec['DETAIL_PICTURE'] ?? 0));
+            if ($title === '' || $url === '') {
+                continue;
+            }
+            $cats[] = ['title' => $title, 'url' => $url, 'pic' => $picId];
+        }
+    }
+
     $list = static function (array $rows): array {
         $out = [];
         foreach ($rows as $row) {
@@ -128,6 +160,7 @@ $build = static function () use ($code, $iblockId): array {
         'blocks' => $blocks,
         'series' => $series,
         'cards' => $cards,
+        'cats' => $cats,
         'advantages' => $list($decode('BLAND_ADV')),
         'use' => $list($decode('BLAND_USE')),
         'catalogPos' => $catalogPos,
@@ -138,7 +171,7 @@ $build = static function () use ($code, $iblockId): array {
         'h1' => $str($blocks['hero'] ?? [], 'title'),
     ];
     // посадка имеет смысл, когда есть хотя бы первый экран или серии
-    $out['active'] = $on && ($out['h1'] !== '' || $series || $cards);
+    $out['active'] = $on && ($out['h1'] !== '' || $series || $cards || $cats);
     if (!$out['active']) {
         // каталог в этом случае выводится как раньше — над текстом бренда
         $out['catalogPos'] = 'top';

@@ -73,6 +73,9 @@ $cards = $arResult['cards'];
         ?>
         <section class="bl-hero<?= $heroImg === '' ? ' bl-hero--no-photo' : '' ?>">
             <div class="bl-hero__copy">
+                <?php if (trim((string)($hero['kicker'] ?? '')) !== ''): ?>
+                    <p class="bl-hero__kicker"><?= $h($hero['kicker']) ?></p>
+                <?php endif; ?>
                 <h1 class="bl-hero__title"><?= $h($hero['title']) ?></h1>
                 <?php if (trim((string)$hero['lead']) !== ''): ?>
                     <p class="bl-hero__lead"><?= $text($hero['lead']) ?></p>
@@ -252,6 +255,31 @@ $cards = $arResult['cards'];
                     </div>
                 <?php endforeach; ?>
             </div>
+        </section>
+    <?php endif; ?>
+
+    <?php // ---------------------------------------------------------------- категории каталога
+    $catsBlock = $B['cats'] ?? null;
+    if ($arResult['cats'] && $catsBlock !== null): ?>
+        <section class="bl-section" id="bl-cats">
+            <?php if (trim((string)$catsBlock['title']) !== ''): ?>
+                <h2 class="bl-section__title"><?= $h($catsBlock['title']) ?></h2>
+            <?php endif; ?>
+            <?php if (trim((string)$catsBlock['lead']) !== ''): ?>
+                <p class="bl-section__lead"><?= $text($catsBlock['lead']) ?></p>
+            <?php endif; ?>
+            <ul class="bl-cats">
+                <?php foreach ($arResult['cats'] as $cat): ?>
+                    <li class="bl-cats__item">
+                        <a class="bl-cats__link" href="<?= $h($cat['url']) ?>">
+                            <span class="bl-cats__media">
+                                <?= $img((int)$cat['pic'], 600, 400, (string)$cat['title']) ?>
+                            </span>
+                            <span class="bl-cats__name"><?= $h($cat['title']) ?></span>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
         </section>
     <?php endif; ?>
 
