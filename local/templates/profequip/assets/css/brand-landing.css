@@ -142,7 +142,7 @@
     margin: 0;
 }
 
-.bl .bl-hero__crumbs .breadcrumbs__inner {
+.bl .bl-hero__crumbs .breadcrumbs .breadcrumbs__inner {
     width: auto;
     max-width: none;
     justify-content: flex-start;
@@ -150,7 +150,7 @@
     gap: 0.3rem;
 }
 
-.bl .bl-hero__crumbs .breadcrumb__link {
+.bl .bl-hero__crumbs .breadcrumbs .breadcrumbs__inner .breadcrumb__link {
     color: #fff;
     font-family: inherit;
     font-size: 0.69rem;
@@ -160,7 +160,7 @@
     text-decoration: none;
 }
 
-.bl .bl-hero__crumbs a.breadcrumb__link:hover {
+.bl .bl-hero__crumbs .breadcrumbs .breadcrumbs__inner a.breadcrumb__link:hover {
     text-decoration: underline;
 }
 
@@ -726,11 +726,7 @@
     }
 
     .bl-hero__copy {
-        padding: 0 24px 24px;
-    }
-
-    .bl-hero__crumbs {
-        padding: 14px 24px 0;
+        padding: 24px;
     }
 
     .bl .bl-tab {
