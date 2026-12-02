@@ -16,10 +16,14 @@ $brandCode = $arResult["VARIABLES"]["ELEMENT_CODE"];
 $idBrand = GetIDByCode($brandCode,$arParams["IBLOCK_ID"]);
 
 // Посадка бренда (задача Б24 №9773): содержимое — свойства BLAND_* элемента бренда,
-// вкладка «Лендинг». Разметку собираем в буфер, потому что её место на странице
-// относительно каталога задаётся в админке («Где показывать каталог бренда»).
-// Посадка не заполнена или выключена — $landing['active'] = false, страница как раньше.
-ob_start();
+// вкладка «Лендинг». Посадка не заполнена или выключена — $landing["active"] = false,
+// страница выглядит как раньше.
+//
+// Сначала спрашиваем у компонента только данные: от них зависит, выводить ли прежний H1
+// с текстом бренда и где показать каталог («Где показывать каталог бренда» в админке).
+// Этот же вызов ставит H1 и preload фото первого экрана. Разметку компонент отдаёт
+// ниже, на своём месте: буферизовать её нельзя — внутри хлебные крошки, а
+// bitrix:breadcrumb пишет в отложенный буфер страницы, а не в ob_start().
 $landing = $APPLICATION->IncludeComponent(
     "custom:brand.landing",
     "",
@@ -27,31 +31,47 @@ $landing = $APPLICATION->IncludeComponent(
         "BRAND_CODE" => $brandCode,
         "IBLOCK_ID" => $arParams["IBLOCK_ID"],
         "CACHE_TIME" => 3600,
+        "DATA_ONLY" => "Y",
     ],
     $component
 );
-$landingHtml = ob_get_clean();
 $landingOn = is_array($landing) && !empty($landing["active"]);
 $catalogPos = $landingOn ? ($landing["catalogPos"] ?? "bottom") : "top";
+
+// Вывод посадки: хлебные крошки — на её тёмном первом экране
+$showLanding = static function () use ($APPLICATION, $brandCode, $arParams, $component) {
+    $APPLICATION->IncludeComponent(
+        "custom:brand.landing",
+        "",
+        [
+            "BRAND_CODE" => $brandCode,
+            "IBLOCK_ID" => $arParams["IBLOCK_ID"],
+            "CACHE_TIME" => 3600,
+            "SET_TITLE" => "N",
+            "SHOW_CRUMBS" => "Y",
+        ],
+        $component
+    );
+};
 ?>
 
 <section class="brand<?=$landingOn ? " brand--landing" : ""?>">
     <div class="brand__inner container">
-        <div class="title-block<?=$landingOn ? " title-block--crumbs-only" : ""?>">
-            <?if (!$landingOn):?>
+        <?if (!$landingOn):?>
+            <div class="title-block">
                 <h1 class="title-block__title"><?=GetNameByCode($brandCode,$arParams["IBLOCK_ID"]);?></h1>
-            <?endif;?>
-            <?$APPLICATION->IncludeComponent(
-                    "bitrix:breadcrumb",
-                    "",
-                    array(
-                        "START_FROM" => "0",
-                        "PATH" => "",
-                        "SITE_ID" => "s1"
-                    )
-                ); ?> 
-        </div>
-        <?if ($catalogPos === "bottom"):?><?=$landingHtml?><?endif;?>
+                <?$APPLICATION->IncludeComponent(
+                        "bitrix:breadcrumb",
+                        "",
+                        array(
+                            "START_FROM" => "0",
+                            "PATH" => "",
+                            "SITE_ID" => "s1"
+                        )
+                    ); ?>
+            </div>
+        <?endif;?>
+        <?if ($catalogPos === "bottom") { $showLanding(); }?>
         <? global $arrFilter;
         $arrFilter = array("IBLOCK_ID" =>  GetIBlockIDByCode("catalog"), "PROPERTY_BRAND"=>$idBrand);
 		$countElements = CIBlockElement::GetList(
@@ -289,6 +309,6 @@ $catalogPos = $landingOn ? ($landing["catalogPos"] ?? "bottom") : "top";
                 ],
                 $component
             );?>
-        <?if ($catalogPos !== "bottom"):?><?=$landingHtml?><?endif;?>
+        <?if ($catalogPos !== "bottom") { $showLanding(); }?>
     </div>
 </section>

@@ -73,6 +73,13 @@ $cards = $arResult['cards'];
         ?>
         <section class="bl-hero<?= $heroImg === '' ? ' bl-hero--no-photo' : '' ?>">
             <div class="bl-hero__copy">
+                <?php if (!empty($arResult['showCrumbs'])): ?>
+                    <div class="bl-hero__crumbs"><?php $APPLICATION->IncludeComponent(
+                        'bitrix:breadcrumb',
+                        '',
+                        ['START_FROM' => '0', 'PATH' => '', 'SITE_ID' => 's1']
+                    ); ?></div>
+                <?php endif; ?>
                 <?php if (trim((string)($hero['kicker'] ?? '')) !== ''): ?>
                     <p class="bl-hero__kicker"><?= $h($hero['kicker']) ?></p>
                 <?php endif; ?>
@@ -248,8 +255,13 @@ $cards = $arResult['cards'];
                 <h2 class="bl-section__title"><?= $h($uBlock['title']) ?></h2>
             <?php endif; ?>
             <div class="bl-use">
-                <?php foreach ($arResult['use'] as $item): ?>
-                    <div class="bl-use__item">
+                <?php foreach ($arResult['use'] as $item):
+                    $usePic = $img((int)($item['pic'] ?? 0), 600, 400, (string)($item['alt'] ?? $item['name']));
+                    ?>
+                    <div class="bl-use__item<?= $usePic !== '' ? ' bl-use__item--photo' : '' ?>">
+                        <?php if ($usePic !== ''): ?>
+                            <div class="bl-use__media"><?= $usePic ?></div>
+                        <?php endif; ?>
                         <h3><?= $h($item['name']) ?></h3>
                         <p><?= $text($item['text']) ?></p>
                     </div>

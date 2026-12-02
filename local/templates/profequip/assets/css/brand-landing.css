@@ -103,6 +103,7 @@
 /* ------------------------------------------------------------------ первый экран */
 .bl-hero {
     display: grid;
+    margin-top: 0;
     grid-template-columns: 2fr 3fr;
     overflow: hidden;
     margin-bottom: 54px;
@@ -118,6 +119,44 @@
 .bl-hero__copy {
     align-self: center;
     padding: clamp(26px, 3.2vw, 44px);
+}
+
+/* хлебные крошки на тёмном первом экране: мелкие, по левому краю, без container-отступов */
+.bl-hero__crumbs {
+    margin: 0 0 18px;
+}
+
+.bl-hero__crumbs .breadcrumbs {
+    margin: 0;
+}
+
+.bl .bl-hero__crumbs .breadcrumbs__inner {
+    width: auto;
+    max-width: none;
+    justify-content: flex-start;
+    padding: 0;
+    gap: 0.3rem;
+}
+
+.bl .bl-hero__crumbs .breadcrumb__link {
+    color: var(--bl-on-dark);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    opacity: 0.85;
+}
+
+.bl .bl-hero__crumbs a.breadcrumb__link:hover {
+    color: #fff;
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.bl .bl-hero__crumbs .breadcrumb__link--current {
+    opacity: 0.65;
 }
 
 .bl .bl-hero__kicker {
@@ -455,6 +494,20 @@
     border-top: 1px solid var(--bl-line);
 }
 
+.bl-use__item--photo {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.bl-use__media {
+    margin-bottom: 14px;
+}
+
+.bl-use__media img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
 .bl .bl-use__item h3 {
     font-family: inherit;
     font-weight: 600;
@@ -506,8 +559,7 @@
 
 .bl-cats__media img {
     aspect-ratio: 3 / 2;
-    padding: 10px;
-    object-fit: contain;
+    object-fit: cover;
 }
 
 .bl-cats__name {
@@ -675,12 +727,20 @@
  * Окружение посадки на странице бренда (классы страницы, не компонента):
  * хлебные крошки без прежнего H1 и заголовок над каталогом бренда.
  */
-.brand--landing .title-block--crumbs-only {
-    margin-bottom: 18px;
+.brand.brand--landing {
+    margin-top: 5rem;
 }
 
-.brand--landing .title-block--crumbs-only .title-block__title {
-    display: none;
+@media (max-width: 1200px) {
+    .brand.brand--landing {
+        margin-top: 7.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand.brand--landing {
+        margin-top: 6rem;
+    }
 }
 
 .brand__catalog-head {

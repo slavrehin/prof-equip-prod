@@ -32,8 +32,10 @@ $iblockId = (int)($arParams['IBLOCK_ID'] ?? 0) ?: (int)GetIBlockIDByCode('brands
 $ttl = (int)($arParams['CACHE_TIME'] ?? 3600);
 $ttl = $ttl > 0 ? $ttl : 0;
 $setTitle = ($arParams['SET_TITLE'] ?? 'Y') !== 'N';
-// DATA_ONLY: только узнать, включена ли посадка (страница фильтра бренда) — разметка и её
-// стили со скриптом не подключаются.
+// DATA_ONLY: только узнать, включена ли посадка и где показывать каталог — разметка и её
+// стили со скриптом не подключаются. Страница бренда сначала спрашивает данные, потом
+// выводит посадку в нужном месте: буферизовать разметку нельзя, внутри неё есть
+// хлебные крошки, а bitrix:breadcrumb отдаёт отложенный буфер страницы.
 $dataOnly = ($arParams['DATA_ONLY'] ?? 'N') === 'Y';
 
 $empty = ['active' => false, 'catalogPos' => 'top', 'blocks' => [], 'brand' => null,
@@ -141,13 +143,19 @@ $build = static function () use ($code, $iblockId): array {
         }
     }
 
-    $list = static function (array $rows): array {
+    $list = static function (array $rows, bool $withPic = false): array {
         $out = [];
         foreach ($rows as $row) {
             $name = trim((string)($row['name'] ?? ''));
-            if ($name !== '') {
-                $out[] = ['name' => $name, 'text' => trim((string)($row['text'] ?? ''))];
+            if ($name === '') {
+                continue;
             }
+            $item = ['name' => $name, 'text' => trim((string)($row['text'] ?? ''))];
+            if ($withPic) {
+                $item['pic'] = (int)($row['pic'] ?? 0);
+                $item['alt'] = trim((string)($row['pic_alt'] ?? '')) !== '' ? trim((string)$row['pic_alt']) : $name;
+            }
+            $out[] = $item;
         }
         return $out;
     };
@@ -162,7 +170,7 @@ $build = static function () use ($code, $iblockId): array {
         'cards' => $cards,
         'cats' => $cats,
         'advantages' => $list($decode('BLAND_ADV')),
-        'use' => $list($decode('BLAND_USE')),
+        'use' => $list($decode('BLAND_USE'), true),
         'catalogPos' => $catalogPos,
         'catalogTitle' => $str($page, 'catalog_title'),
         'catalogLead' => $str($page, 'catalog_lead'),
@@ -203,16 +211,19 @@ if ($ttl > 0 && $cache->initCache($ttl, 'v1_' . $iblockId . '_' . $code, $cacheP
 }
 
 $arResult = $static + $empty;
+// Хлебные крошки отрисовывает страница и передаёт готовой разметкой: на посадке они
+// стоят на тёмном первом экране, а не отдельной строкой над ним.
+$arResult['showCrumbs'] = ($arParams['SHOW_CRUMBS'] ?? 'N') === 'Y';
 
 // H1 посадки заменяет заголовок страницы с названием бренда; title/description — вкладка «SEO»
 // элемента бренда, их по-прежнему ставит bitrix:news.detail, поэтому здесь только H1.
-if ($setTitle && !$dataOnly && $arResult['active'] && $arResult['h1'] !== '') {
+if ($setTitle && $arResult['active'] && $arResult['h1'] !== '') {
     $APPLICATION->SetTitle($arResult['h1']);
 }
 
 // Preload фото первого экрана: это LCP-кандидат
 $heroPic = (int)($arResult['blocks']['hero']['pic'] ?? 0);
-if (!$dataOnly && $arResult['active'] && $heroPic > 0) {
+if ($setTitle && $arResult['active'] && $heroPic > 0) {
     $lcp = \CFile::ResizeImageGet($heroPic, ['width' => 1536, 'height' => 1024], BX_RESIZE_IMAGE_PROPORTIONAL, true);
     if (!empty($lcp['src'])) {
         $APPLICATION->AddHeadString('<link rel="preload" as="image" href="' . htmlspecialcharsbx($lcp['src']) . '" fetchpriority="high">', true);

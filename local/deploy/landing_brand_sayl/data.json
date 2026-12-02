@@ -8,7 +8,7 @@
     "catalog_pos": "none",
     "catalog_title": "",
     "catalog_lead": "",
-    "foot": "Интерьерные визуализации созданы по мотивам моделей SAYL из каталога 2026."
+    "foot": ""
    },
    "hero": {
     "active": 1,
@@ -201,19 +201,34 @@
   ],
   "BLAND_CATS": [
    {
-    "section": "bufetnye-stantsii"
+    "section": "bufetnye-stantsii",
+    "pic_file": "card-island.webp",
+    "title": "",
+    "url": ""
    },
    {
-    "section": "vitriny-dlya-sushi"
+    "section": "vitriny-dlya-sushi",
+    "pic_file": "series-shark.webp",
+    "title": "",
+    "url": ""
    },
    {
-    "section": "nastolnye-vitriny"
+    "section": "nastolnye-vitriny",
+    "pic_file": "series-qbo.webp",
+    "title": "",
+    "url": ""
    },
    {
-    "section": "neytralnye-vitriny"
+    "section": "neytralnye-vitriny",
+    "pic_file": "series-neutral.webp",
+    "title": "",
+    "url": ""
    },
    {
-    "section": "holodilnye-vitriny"
+    "section": "holodilnye-vitriny",
+    "pic_file": "series-loma.webp",
+    "title": "",
+    "url": ""
    }
   ],
   "BLAND_ADV": [
@@ -233,15 +248,21 @@
   "BLAND_USE": [
    {
     "name": "Кофейни и пекарни",
-    "text": "Десерты и сэндвичи в охлаждаемой витрине, хлеб и печенье в нейтральной."
+    "text": "Десерты и сэндвичи в охлаждаемой витрине, хлеб и печенье в нейтральной.",
+    "pic_file": "series-qbo.webp",
+    "pic_alt": "Витрина с десертами на прилавке кофейни"
    },
    {
     "name": "Рестораны и бары",
-    "text": "Настольные витрины для суши, тапас и морепродуктов у стойки."
+    "text": "Настольные витрины для суши, тапас и морепродуктов у стойки.",
+    "pic_file": "series-shark.webp",
+    "pic_alt": "Настольные витрины с закусками у барной стойки"
    },
    {
     "name": "Отели и кейтеринг",
-    "text": "Шведские столы, банкетные раздачи и переносные тепловые модули."
+    "text": "Шведские столы, банкетные раздачи и переносные тепловые модули.",
+    "pic_file": "card-self-service.webp",
+    "pic_alt": "Линия раздачи SAYL на завтраке в отеле"
    }
   ]
  }
