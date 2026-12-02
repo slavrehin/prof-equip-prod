@@ -72,14 +72,15 @@ $cards = $arResult['cards'];
         $heroImg = $img((int)$hero['pic'], 1536, 1024, (string)($hero['pic_alt'] ?: $hero['title']), '', false);
         ?>
         <section class="bl-hero<?= $heroImg === '' ? ' bl-hero--no-photo' : '' ?>">
+            <?php // крошки — отдельная строка сетки в левом верхнем углу баннера
+            if (!empty($arResult['showCrumbs'])): ?>
+                <div class="bl-hero__crumbs"><?php $APPLICATION->IncludeComponent(
+                    'bitrix:breadcrumb',
+                    '',
+                    ['START_FROM' => '0', 'PATH' => '', 'SITE_ID' => 's1']
+                ); ?></div>
+            <?php endif; ?>
             <div class="bl-hero__copy">
-                <?php if (!empty($arResult['showCrumbs'])): ?>
-                    <div class="bl-hero__crumbs"><?php $APPLICATION->IncludeComponent(
-                        'bitrix:breadcrumb',
-                        '',
-                        ['START_FROM' => '0', 'PATH' => '', 'SITE_ID' => 's1']
-                    ); ?></div>
-                <?php endif; ?>
                 <?php if (trim((string)($hero['kicker'] ?? '')) !== ''): ?>
                     <p class="bl-hero__kicker"><?= $h($hero['kicker']) ?></p>
                 <?php endif; ?>
