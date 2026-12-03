@@ -52,10 +52,13 @@ $resizedImageX2 = CFile::ResizeImageGet(
             <span>В наличии</span>
         </span>
         <?php endif; ?>
+        <?php /* без фото тег не печатаем: src="" браузер считает ссылкой на саму страницу и рисует битую картинку */ ?>
+        <?php if ($resizedImage): ?>
         <picture>
             <source srcset="<?=$resizedImage;?>, <?=$resizedImageX2;?> 2x" type="image/webp">
-            <img src="<?=$resizedImage;?>" srcset="<?=$resizedImage;?>, <?=$resizedImageX2;?> 2x" alt="catalog product">
+            <img src="<?=$resizedImage;?>" srcset="<?=$resizedImage;?>, <?=$resizedImageX2;?> 2x" alt="<?= htmlspecialcharsbx($item['NAME']) ?>">
         </picture>
+        <?php endif; ?>
     </div>
     <div class="catalog-card__content">
         <p class="catalog-card__title" title="<?= htmlspecialcharsbx($item['NAME']) ?>"><?= $item['~NAME'] ?></p>
