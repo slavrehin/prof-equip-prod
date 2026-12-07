@@ -151,6 +151,10 @@ html{scroll-behavior:smooth}
 .dl-projects{padding-top:calc(var(--sec) - 8px)}
 .dl-track{display:grid;grid-auto-flow:column;grid-auto-columns:max(300px,calc((100% - 64px) / 2.35));gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-right:calc(var(--gutter) * -1);padding-right:var(--gutter)}
 .dl-track::-webkit-scrollbar{display:none}
+/* «О компании»: три полные карточки в ряд, без обрезанной четвёртой; дальше — стрелками */
+.dl[data-direction="about"] .dl-track{grid-auto-columns:calc((100% - 64px) / 3);margin-right:0;padding-right:0}
+@media (max-width:1100px){.dl[data-direction="about"] .dl-track{grid-auto-columns:calc((100% - 32px) / 2)}}
+@media (max-width:860px){.dl[data-direction="about"] .dl-track{grid-auto-columns:86%;gap:16px;margin-right:calc(var(--gutter) * -1);padding-right:var(--gutter)}}
 .dl-case{scroll-snap-align:start;display:flex;flex-direction:column}
 .dl-case .dl-ph{aspect-ratio:4/3;border-radius:var(--r-img)}
 .dl-case .dl-ph > svg.dl-art{color:rgba(255,255,255,.3)}
