@@ -1,648 +1,757 @@
 {
- "direction": "about",
- "iblock": "aboutpage",
- "exported": "2026-12-07 Б24 #9801: тексты — по макету PROFEQUIP-about.html, стилистика — лендинги направлений",
- "props": {
-  "LAND_BLOCKS": {
-   "anchors": {
-    "menu": [
-     {
-      "v": "Проекты",
-      "d": "#projects"
-     },
-     {
-      "v": "Объекты",
-      "d": "#library"
-     },
-     {
-      "v": "Направления",
-      "d": "#guarantee"
-     },
-     {
-      "v": "Бренды",
-      "d": "#brands"
-     },
-     {
-      "v": "Как работаем",
-      "d": "#design"
-     },
-     {
-      "v": "Проектное бюро",
-      "d": "#supply"
-     },
-     {
-      "v": "Сервис",
-      "d": "#service"
-     },
-     {
-      "v": "Новости",
-      "d": "#expert"
-     },
-     {
-      "v": "Контакты",
-      "d": "#final"
-     }
+  "direction": "about",
+  "iblock": "aboutpage",
+  "exported": "2026-12-07 Б24 #9801: тексты — по макету PROFEQUIP-about.html, стилистика — лендинги направлений",
+  "props": {
+    "LAND_BLOCKS": {
+      "anchors": {
+        "menu": [
+          {
+            "v": "Проекты",
+            "d": "#projects"
+          },
+          {
+            "v": "Объекты",
+            "d": "#library"
+          },
+          {
+            "v": "Направления",
+            "d": "#guarantee"
+          },
+          {
+            "v": "Бренды",
+            "d": "#brands"
+          },
+          {
+            "v": "Как работаем",
+            "d": "#design"
+          },
+          {
+            "v": "Проектное бюро",
+            "d": "#supply"
+          },
+          {
+            "v": "Сервис",
+            "d": "#service"
+          },
+          {
+            "v": "Новости",
+            "d": "#expert"
+          },
+          {
+            "v": "Контакты",
+            "d": "#final"
+          }
+        ],
+        "btn": "Обсудить проект",
+        "source": "О компании · меню",
+        "active": 1
+      },
+      "projects": {
+        "title": "Реализованные проекты",
+        "lead": "Среди наших клиентов — MANTERA Supreme Seaside 5*, «Кофемания» и Hilton.",
+        "anchor": "Проекты",
+        "link_text": "Все проекты",
+        "link_url": "/portfolio/",
+        "active": 1
+      },
+      "library": {
+        "title": "Кого и чем мы оснащаем",
+        "lead": "Гостиницы, рестораны, прачечные, SPA и частные резиденции — и всё для их работы.",
+        "anchor": "Объекты",
+        "active": 1,
+        "form_title": "Чем оснащаем"
+      },
+      "guarantee": {
+        "title": "Комплексная гарантия ПРОФЭКВИП",
+        "lead": "Кухня, прачечная, текстиль, химия и мебель — в одном проекте и у одной команды. По гарантийным вопросам комплексного проекта можно обращаться напрямую в ПРОФЭКВИП.",
+        "anchor": "Направления",
+        "active": 1
+      },
+      "brands": {
+        "title": "Наши бренды",
+        "lead": "Официальные поставки, гарантия, сервис и оригинальные запчасти.",
+        "anchor": "Бренды",
+        "link_text": "Все бренды",
+        "link_url": "/brends/",
+        "featured_name": "FRESCO MAGGIORE",
+        "featured_url": "/brends/fresco-maggiore/",
+        "featured_label": "Премиальный бренд ПРОФЭКВИП",
+        "active": 1
+      },
+      "design": {
+        "title": "Комплексное оснащение от проекта до запуска",
+        "lead": "Согласуем планировку, комплектацию и требования к подключениям до поставки оборудования. Координируем проектирование, поставку, монтаж и запуск.",
+        "anchor": "Как работаем",
+        "steps_view": "timeline",
+        "note": "Расскажите об объекте — подготовим предложение и согласуем этапы под ваш проект.",
+        "btn": "Обсудить проект",
+        "source": "О компании · этапы",
+        "active": 1
+      },
+      "supply": {
+        "kicker": "Проектное бюро",
+        "title": "Собственное проектное бюро",
+        "lead": "Подключаемся на этапе открытия или реконструкции. В одном проекте объединяем несколько зон: кухню ресторана, прачечную отеля, текстиль для номеров, мебель и освещение для зала.",
+        "anchor": "Проектное бюро",
+        "items": [
+          {
+            "v": "Функциональные зоны, рабочие проходы и маршруты персонала",
+            "d": "Технологическая планировка"
+          },
+          {
+            "v": "Позиции оборудования, количество и основные характеристики",
+            "d": "Расстановка и спецификация"
+          },
+          {
+            "v": "Электроснабжение, вода, канализация и вентиляция",
+            "d": "Задания на подключения"
+          }
+        ],
+        "btn": "Технологическое проектирование",
+        "link_url": "/tehnologicheskoe-proektirovanie/",
+        "btn2_text": "Консалтинг",
+        "btn2_url": "/konsalting/",
+        "pic": 9801009,
+        "active": 1
+      },
+      "service": {
+        "kicker": "Сервисная служба",
+        "title": "Гарантия, сервис и запчасти",
+        "lead": "Сервисная служба принимает обращения по поставленному оборудованию и выполненным нами работам. Сроки и объём гарантии определяются условиями договора.",
+        "anchor": "Сервис",
+        "items": [
+          {
+            "v": "Диагностика и ремонт в период гарантии",
+            "d": "Гарантийное обслуживание"
+          },
+          {
+            "v": "Техническое обслуживание, ремонт и подбор запчастей",
+            "d": "После окончания гарантии"
+          },
+          {
+            "v": "Востребованные запчасти и расходные материалы — в наличии",
+            "d": "Склад в Москве"
+          }
+        ],
+        "btn": "Сервисное обслуживание",
+        "link_url": "/servisnoe-obsluzhivanie/",
+        "btn2_text": "Запчасти и аксессуары",
+        "btn2_url": "/postavka-aksessuarov-i-zapasnyh-chastej/",
+        "pic": 9801010,
+        "active": 1
+      },
+      "expert": {
+        "title": "Новости компании",
+        "anchor": "Новости",
+        "links": [
+          {
+            "v": "/novosti/",
+            "d": "Все новости"
+          }
+        ],
+        "limit": 4,
+        "active": 1
+      },
+      "final": {
+        "title": "Обсудим ваш проект",
+        "lead": "Головной офис и склад — в Москве.",
+        "anchor": "Контакты",
+        "btn": "Отправить запрос",
+        "ok": "Заявка отправлена. Менеджер свяжется с вами в рабочее время.",
+        "source": "О компании · финальная форма",
+        "items": [
+          {
+            "v": "Комплексное оснащение",
+            "d": "project"
+          },
+          {
+            "v": "Проектирование",
+            "d": "project"
+          },
+          {
+            "v": "Поставка оборудования",
+            "d": "buy"
+          },
+          {
+            "v": "Сервис и запчасти",
+            "d": "service"
+          }
+        ],
+        "active": 1
+      },
+      "sticky": {
+        "btn": "Обсудить проект",
+        "source": "О компании · мобильная панель",
+        "active": 1
+      }
+    },
+    "LAND_SLIDES": [
+      {
+        "title": "Оснащаем гостиницы, рестораны и предприятия",
+        "text": "Проектируем профессиональные кухни, прачечные и химчистки. Поставляем оборудование, текстиль, мебель, освещение и профессиональную химию.",
+        "kicker": "О компании ПРОФЭКВИП",
+        "tab": "Комплексное оснащение",
+        "btn1_text": "Обсудить проект",
+        "btn1_target": "#final",
+        "btn1_source": "О компании · первый экран",
+        "btn2_text": "Наши проекты",
+        "btn2_target": "#projects",
+        "art": "plan",
+        "pic": 9801001,
+        "pic_mob": 0
+      },
+      {
+        "title": "Собственное проектное бюро",
+        "text": "Технологические планировки кухонь, прачечных и химчисток — для новых объектов и реконструкции.",
+        "kicker": "Проектирование",
+        "tab": "Проектное бюро",
+        "btn1_text": "Обсудить проект",
+        "btn1_target": "#final",
+        "btn1_source": "О компании · слайд «Проектное бюро»",
+        "btn2_text": "Подробнее",
+        "btn2_target": "/tehnologicheskoe-proektirovanie/",
+        "art": "plan",
+        "pic": 9801002,
+        "pic_mob": 0
+      },
+      {
+        "title": "Собственная сервисная служба",
+        "text": "Монтаж и пусконаладка, гарантийное и постгарантийное обслуживание. Запчасти и расходники — на складе в Москве.",
+        "kicker": "Сервис",
+        "tab": "Сервисная служба",
+        "btn1_text": "Обратиться в сервис",
+        "btn1_target": "#final",
+        "btn1_source": "О компании · слайд «Сервис»",
+        "btn2_text": "Подробнее",
+        "btn2_target": "/servisnoe-obsluzhivanie/",
+        "art": "parts",
+        "pic": 9801003,
+        "pic_mob": 0
+      }
     ],
-    "btn": "Обсудить проект",
-    "source": "О компании · меню",
-    "active": 1
-   },
-   "projects": {
-    "title": "Реализованные проекты",
-    "lead": "Среди наших клиентов — MANTERA Supreme Seaside 5*, «Кофемания» и Hilton.",
-    "anchor": "Проекты",
-    "link_text": "Все проекты",
-    "link_url": "/portfolio/",
-    "active": 1
-   },
-   "library": {
-    "title": "Кого мы оснащаем",
-    "lead": "Гостиницы и курорты, рестораны, прачечные и химчистки, SPA и частные резиденции.",
-    "anchor": "Объекты",
-    "active": 1
-   },
-   "guarantee": {
-    "title": "Комплексная гарантия ПРОФЭКВИП",
-    "lead": "Кухня, прачечная, текстиль, химия и мебель — в одном проекте и у одной команды. По гарантийным вопросам комплексного проекта можно обращаться напрямую в ПРОФЭКВИП.",
-    "anchor": "Направления",
-    "active": 1
-   },
-   "brands": {
-    "title": "Наши бренды",
-    "lead": "Официальные поставки, гарантия, сервис и оригинальные запчасти.",
-    "anchor": "Бренды",
-    "link_text": "Все бренды",
-    "link_url": "/brends/",
-    "featured_name": "FRESCO MAGGIORE",
-    "featured_url": "/brends/fresco-maggiore/",
-    "featured_label": "Премиальный бренд ПРОФЭКВИП",
-    "active": 1
-   },
-   "design": {
-    "title": "Комплексное оснащение от проекта до запуска",
-    "lead": "Согласуем планировку, комплектацию и требования к подключениям до поставки оборудования. Координируем проектирование, поставку, монтаж и запуск.",
-    "anchor": "Как работаем",
-    "steps_view": "timeline",
-    "note": "Расскажите об объекте — подготовим предложение и согласуем этапы под ваш проект.",
-    "btn": "Обсудить проект",
-    "source": "О компании · этапы",
-    "active": 1
-   },
-   "supply": {
-    "kicker": "Проектное бюро",
-    "title": "Собственное проектное бюро",
-    "lead": "Подключаемся на этапе открытия или реконструкции. В одном проекте объединяем несколько зон: кухню ресторана, прачечную отеля, текстиль для номеров, мебель и освещение для зала.",
-    "anchor": "Проектное бюро",
-    "items": [
-     {
-      "v": "Функциональные зоны, рабочие проходы и маршруты персонала",
-      "d": "Технологическая планировка"
-     },
-     {
-      "v": "Позиции оборудования, количество и основные характеристики",
-      "d": "Расстановка и спецификация"
-     },
-     {
-      "v": "Электроснабжение, вода, канализация и вентиляция",
-      "d": "Задания на подключения"
-     }
+    "LAND_ADVANTAGES": [
+      {
+        "title": "Проектное бюро",
+        "text": "",
+        "icon": "compass"
+      },
+      {
+        "title": "Сервисная служба",
+        "text": "",
+        "icon": "wrench"
+      },
+      {
+        "title": "Склад в Москве",
+        "text": "",
+        "icon": "box"
+      },
+      {
+        "title": "Комплексная гарантия",
+        "text": "",
+        "icon": "shield"
+      }
     ],
-    "btn": "Технологическое проектирование",
-    "link_url": "/tehnologicheskoe-proektirovanie/",
-    "btn2_text": "Консалтинг",
-    "btn2_url": "/konsalting/",
-    "pic": 9801009,
-    "active": 1
-   },
-   "service": {
-    "kicker": "Сервисная служба",
-    "title": "Гарантия, сервис и запчасти",
-    "lead": "Сервисная служба принимает обращения по поставленному оборудованию и выполненным нами работам. Сроки и объём гарантии определяются условиями договора.",
-    "anchor": "Сервис",
-    "items": [
-     {
-      "v": "Диагностика и ремонт в период гарантии",
-      "d": "Гарантийное обслуживание"
-     },
-     {
-      "v": "Техническое обслуживание, ремонт и подбор запчастей",
-      "d": "После окончания гарантии"
-     },
-     {
-      "v": "Востребованные запчасти и расходные материалы — в наличии",
-      "d": "Склад в Москве"
-     }
+    "LAND_LIBRARY": [
+      {
+        "pic": 9801004,
+        "caption": "Гостиницы и курорты",
+        "url": "/kompleksnoe-osnashhenie-otelej/"
+      },
+      {
+        "pic": 9801005,
+        "caption": "Рестораны и кафе",
+        "url": "/kuhnya/"
+      },
+      {
+        "pic": 9801006,
+        "caption": "Прачечные и химчистки",
+        "url": "/prachechnaya/"
+      },
+      {
+        "pic": 9801007,
+        "caption": "SPA и wellness",
+        "url": "/tekstil/"
+      },
+      {
+        "pic": 9801008,
+        "caption": "Частные резиденции",
+        "url": "/portfolio/osnashchenie-chastnoy-rezidentsii-barvikha-moskovskaya-oblast-2026-god/"
+      },
+      {
+        "kind": "cat",
+        "pic": 9801011,
+        "caption": "Прачечное оборудование",
+        "url": "/product-category/prachechnoe-oborudovanie/"
+      },
+      {
+        "kind": "cat",
+        "pic": 9801012,
+        "caption": "Кухонное оборудование",
+        "url": "/product-category/oborudovanie-professionalnoj-kuhni/"
+      },
+      {
+        "kind": "cat",
+        "pic": 9801013,
+        "caption": "Текстиль",
+        "url": "/product-category/professionalnyj-tekstil/"
+      },
+      {
+        "kind": "cat",
+        "pic": 9801014,
+        "caption": "Профессиональная химия",
+        "url": "/product-category/professionalnaya-himiya/"
+      },
+      {
+        "kind": "cat",
+        "pic": 9801015,
+        "caption": "Мебель",
+        "url": "/product-category/mebel/"
+      },
+      {
+        "kind": "cat",
+        "pic": 9801016,
+        "caption": "Освещение",
+        "url": "/product-category/svetilniki/"
+      }
     ],
-    "btn": "Сервисное обслуживание",
-    "link_url": "/servisnoe-obsluzhivanie/",
-    "btn2_text": "Запчасти и аксессуары",
-    "btn2_url": "/postavka-aksessuarov-i-zapasnyh-chastej/",
-    "pic": 9801010,
-    "active": 1
-   },
-   "expert": {
-    "title": "Новости компании",
-    "anchor": "Новости",
-    "links": [
-     {
-      "v": "/novosti/",
-      "d": "Все новости"
-     }
+    "LAND_GUARANTEE": [
+      {
+        "title": "Кухня",
+        "text": "Техника для приготовления, хранения продуктов и мойки посуды: Rational, Hobart, Winterhalter, Hoshizaki.",
+        "url": "/kuhnya/",
+        "label": "Направление «Кухня»",
+        "icon": "i-kitchen",
+        "pic": 0
+      },
+      {
+        "title": "Прачечная",
+        "text": "Стирка, сушка, глажение и финишная обработка: TOLON, Jensen, Danube, ФЕРМЕСТ.",
+        "url": "/prachechnaya/",
+        "label": "Направление «Прачечная»",
+        "icon": "i-washer",
+        "pic": 0
+      },
+      {
+        "title": "Текстиль",
+        "text": "Бельё, полотенца, халаты и столовый текстиль. Fresco Maggiore — премиальный бренд ПРОФЭКВИП.",
+        "url": "/tekstil/",
+        "label": "Направление «Текстиль»",
+        "icon": "i-textile",
+        "pic": 0
+      },
+      {
+        "title": "Химия",
+        "text": "Средства для стирки и пятновыведения, настройка дозирования и программ. ПРОФЭКВИП — дилер ФЕРМЕСТ.",
+        "url": "/himiya/",
+        "label": "Направление «Химия»",
+        "icon": "i-chem",
+        "pic": 0
+      },
+      {
+        "title": "Мебель",
+        "text": "Мебель и освещение для номеров, ресторанных залов и общественных зон.",
+        "url": "/mebel/",
+        "label": "Направление «Мебель»",
+        "icon": "i-sofa",
+        "pic": 0
+      }
     ],
-    "limit": 4,
-    "active": 1
-   },
-   "final": {
-    "title": "Обсудим ваш проект",
-    "lead": "Головной офис — в Москве, представительства — в Сочи и Симферополе.",
-    "anchor": "Контакты",
-    "btn": "Отправить запрос",
-    "ok": "Заявка отправлена. Менеджер свяжется с вами в рабочее время.",
-    "source": "О компании · финальная форма",
-    "items": [
-     {
-      "v": "Комплексное оснащение",
-      "d": "project"
-     },
-     {
-      "v": "Проектирование",
-      "d": "project"
-     },
-     {
-      "v": "Поставка оборудования",
-      "d": "buy"
-     },
-     {
-      "v": "Сервис и запчасти",
-      "d": "service"
-     }
+    "LAND_STEPS": [
+      {
+        "title": "Расчёт нагрузки",
+        "text": "Уточняем задачи и рассчитываем нагрузку: от количества посадочных мест до объёма белья в высокий сезон.",
+        "icon": "i-plan",
+        "result": "",
+        "pic": 0
+      },
+      {
+        "title": "Проектирование",
+        "text": "Разрабатываем технологическую планировку, размещаем оборудование и определяем требования к подключениям.",
+        "icon": "compass",
+        "result": "",
+        "pic": 0
+      },
+      {
+        "title": "Комплектация",
+        "text": "Подбираем и поставляем оборудование, по задачам проекта — текстиль, мебель, освещение и химию.",
+        "icon": "box",
+        "result": "",
+        "pic": 0
+      },
+      {
+        "title": "Запуск",
+        "text": "Монтируем оборудование, выполняем пусконаладку и обучаем персонал работе с техникой.",
+        "icon": "wrench",
+        "result": "",
+        "pic": 0
+      }
+    ]
+  },
+  "links": {
+    "PROJECTS": [
+      {
+        "iblock": "projects",
+        "code": "mantera-supreme-seaside-5-2"
+      },
+      {
+        "iblock": "projects",
+        "code": "kofemaniya-shkola-shefov-moskva-novinskiy-bulvar-2026-god"
+      },
+      {
+        "iblock": "projects",
+        "code": "vladivostok-grand-hotel-spa"
+      },
+      {
+        "iblock": "projects",
+        "code": "apart-otel-idera"
+      },
+      {
+        "iblock": "projects",
+        "code": "otel-ruma"
+      },
+      {
+        "iblock": "projects",
+        "code": "osnashchenie-kofemanii-bez-tarelok-moskva-2026-god"
+      },
+      {
+        "iblock": "projects",
+        "code": "riviera-wellness-resort"
+      },
+      {
+        "iblock": "projects",
+        "code": "rodina-residences-vladivostok-5"
+      },
+      {
+        "iblock": "projects",
+        "code": "marriott-imperial-plaza-hotel-moskva-2022"
+      },
+      {
+        "iblock": "projects",
+        "code": "osnashchenie-chastnoy-rezidentsii-barvikha-moskovskaya-oblast-2026-god"
+      }
     ],
-    "active": 1
-   },
-   "sticky": {
-    "btn": "Обсудить проект",
-    "source": "О компании · мобильная панель",
-    "active": 1
-   }
+    "BRANDS": [
+      {
+        "iblock": "brands",
+        "code": "rational"
+      },
+      {
+        "iblock": "brands",
+        "code": "hobart"
+      },
+      {
+        "iblock": "brands",
+        "code": "winterhalter"
+      },
+      {
+        "iblock": "brands",
+        "code": "hoshizaki"
+      },
+      {
+        "iblock": "brands",
+        "code": "sayl"
+      },
+      {
+        "iblock": "brands",
+        "code": "angelo-po"
+      },
+      {
+        "iblock": "brands",
+        "code": "mkn"
+      },
+      {
+        "iblock": "brands",
+        "code": "bertos"
+      },
+      {
+        "iblock": "brands",
+        "code": "coldline"
+      },
+      {
+        "iblock": "brands",
+        "code": "halton"
+      },
+      {
+        "iblock": "brands",
+        "code": "moretti-forni"
+      },
+      {
+        "iblock": "brands",
+        "code": "tolon"
+      },
+      {
+        "iblock": "brands",
+        "code": "jensen"
+      },
+      {
+        "iblock": "brands",
+        "code": "danube"
+      },
+      {
+        "iblock": "brands",
+        "code": "imesa"
+      },
+      {
+        "iblock": "brands",
+        "code": "fermest"
+      },
+      {
+        "iblock": "brands",
+        "code": "macpi"
+      },
+      {
+        "iblock": "brands",
+        "code": "pony"
+      },
+      {
+        "iblock": "brands",
+        "code": "hawo"
+      },
+      {
+        "iblock": "brands",
+        "code": "oasis"
+      },
+      {
+        "iblock": "brands",
+        "code": "sovrana"
+      },
+      {
+        "iblock": "brands",
+        "code": "fresco-maggiore"
+      },
+      {
+        "iblock": "brands",
+        "code": "frette"
+      },
+      {
+        "iblock": "brands",
+        "code": "de-witte-lietaer"
+      },
+      {
+        "iblock": "brands",
+        "code": "standard-textile"
+      },
+      {
+        "iblock": "brands",
+        "code": "muhldorfer"
+      },
+      {
+        "iblock": "brands",
+        "code": "welspun-hospitality"
+      },
+      {
+        "iblock": "brands",
+        "code": "hanse-textile"
+      },
+      {
+        "iblock": "brands",
+        "code": "creadore"
+      },
+      {
+        "iblock": "brands",
+        "code": "greiff"
+      }
+    ]
   },
-  "LAND_SLIDES": [
-   {
-    "title": "Оснащаем гостиницы, рестораны и предприятия",
-    "text": "Проектируем профессиональные кухни, прачечные и химчистки. Поставляем оборудование, текстиль, мебель, освещение и профессиональную химию.",
-    "kicker": "О компании ПРОФЭКВИП",
-    "tab": "Комплексное оснащение",
-    "btn1_text": "Обсудить проект",
-    "btn1_target": "#final",
-    "btn1_source": "О компании · первый экран",
-    "btn2_text": "Наши проекты",
-    "btn2_target": "#projects",
-    "art": "plan",
-    "pic": 9801001,
-    "pic_mob": 0
-   },
-   {
-    "title": "Собственное проектное бюро",
-    "text": "Технологические планировки кухонь, прачечных и химчисток — для новых объектов и реконструкции.",
-    "kicker": "Проектирование",
-    "tab": "Проектное бюро",
-    "btn1_text": "Обсудить проект",
-    "btn1_target": "#final",
-    "btn1_source": "О компании · слайд «Проектное бюро»",
-    "btn2_text": "Подробнее",
-    "btn2_target": "/tehnologicheskoe-proektirovanie/",
-    "art": "plan",
-    "pic": 9801002,
-    "pic_mob": 0
-   },
-   {
-    "title": "Собственная сервисная служба",
-    "text": "Монтаж и пусконаладка, гарантийное и постгарантийное обслуживание. Запчасти и расходники — на складе в Москве.",
-    "kicker": "Сервис",
-    "tab": "Сервисная служба",
-    "btn1_text": "Обратиться в сервис",
-    "btn1_target": "#final",
-    "btn1_source": "О компании · слайд «Сервис»",
-    "btn2_text": "Подробнее",
-    "btn2_target": "/servisnoe-obsluzhivanie/",
-    "art": "parts",
-    "pic": 9801003,
-    "pic_mob": 0
-   }
-  ],
-  "LAND_ADVANTAGES": [
-   {
-    "title": "Проектное бюро",
-    "text": "",
-    "icon": "compass"
-   },
-   {
-    "title": "Сервисная служба",
-    "text": "",
-    "icon": "wrench"
-   },
-   {
-    "title": "Склад в Москве",
-    "text": "",
-    "icon": "box"
-   },
-   {
-    "title": "Комплексная гарантия",
-    "text": "",
-    "icon": "shield"
-   }
-  ],
-  "LAND_LIBRARY": [
-   {
-    "pic": 9801004,
-    "caption": "Гостиницы и курорты",
-    "url": "/kompleksnoe-osnashhenie-otelej/"
-   },
-   {
-    "pic": 9801005,
-    "caption": "Рестораны и кафе",
-    "url": "/kuhnya/"
-   },
-   {
-    "pic": 9801006,
-    "caption": "Прачечные и химчистки",
-    "url": "/prachechnaya/"
-   },
-   {
-    "pic": 9801007,
-    "caption": "SPA и wellness",
-    "url": "/tekstil/"
-   },
-   {
-    "pic": 9801008,
-    "caption": "Частные резиденции",
-    "url": "/portfolio/osnashchenie-chastnoy-rezidentsii-barvikha-moskovskaya-oblast-2026-god/"
-   }
-  ],
-  "LAND_GUARANTEE": [
-   {
-    "title": "Кухня",
-    "text": "Техника для приготовления, хранения продуктов и мойки посуды: Rational, Hobart, Winterhalter, Hoshizaki.",
-    "url": "/kuhnya/",
-    "label": "Направление «Кухня»",
-    "icon": "i-kitchen",
-    "pic": 0
-   },
-   {
-    "title": "Прачечная",
-    "text": "Стирка, сушка, глажение и финишная обработка: TOLON, Jensen, Danube, ФЕРМЕСТ.",
-    "url": "/prachechnaya/",
-    "label": "Направление «Прачечная»",
-    "icon": "i-washer",
-    "pic": 0
-   },
-   {
-    "title": "Текстиль",
-    "text": "Бельё, полотенца, халаты и столовый текстиль. Fresco Maggiore — премиальный бренд ПРОФЭКВИП.",
-    "url": "/tekstil/",
-    "label": "Направление «Текстиль»",
-    "icon": "i-textile",
-    "pic": 0
-   },
-   {
-    "title": "Химия",
-    "text": "Средства для стирки и пятновыведения, настройка дозирования и программ. ПРОФЭКВИП — дилер ФЕРМЕСТ.",
-    "url": "/himiya/",
-    "label": "Направление «Химия»",
-    "icon": "i-chem",
-    "pic": 0
-   },
-   {
-    "title": "Мебель",
-    "text": "Мебель и освещение для номеров, ресторанных залов и общественных зон.",
-    "url": "/mebel/",
-    "label": "Направление «Мебель»",
-    "icon": "i-sofa",
-    "pic": 0
-   }
-  ],
-  "LAND_STEPS": [
-   {
-    "title": "Расчёт нагрузки",
-    "text": "Уточняем задачи и рассчитываем нагрузку: от количества посадочных мест до объёма белья в высокий сезон.",
-    "icon": "i-plan",
-    "result": "",
-    "pic": 0
-   },
-   {
-    "title": "Проектирование",
-    "text": "Разрабатываем технологическую планировку, размещаем оборудование и определяем требования к подключениям.",
-    "icon": "compass",
-    "result": "",
-    "pic": 0
-   },
-   {
-    "title": "Комплектация",
-    "text": "Подбираем и поставляем оборудование, по задачам проекта — текстиль, мебель, освещение и химию.",
-    "icon": "box",
-    "result": "",
-    "pic": 0
-   },
-   {
-    "title": "Запуск",
-    "text": "Монтируем оборудование, выполняем пусконаладку и обучаем персонал работе с техникой.",
-    "icon": "wrench",
-    "result": "",
-    "pic": 0
-   }
-  ]
- },
- "links": {
-  "PROJECTS": [
-   {
-    "iblock": "projects",
-    "code": "mantera-supreme-seaside-5-2"
-   },
-   {
-    "iblock": "projects",
-    "code": "kofemaniya-shkola-shefov-moskva-novinskiy-bulvar-2026-god"
-   },
-   {
-    "iblock": "projects",
-    "code": "vladivostok-grand-hotel-spa"
-   },
-   {
-    "iblock": "projects",
-    "code": "apart-otel-idera"
-   },
-   {
-    "iblock": "projects",
-    "code": "otel-ruma"
-   },
-   {
-    "iblock": "projects",
-    "code": "osnashchenie-kofemanii-bez-tarelok-moskva-2026-god"
-   },
-   {
-    "iblock": "projects",
-    "code": "riviera-wellness-resort"
-   },
-   {
-    "iblock": "projects",
-    "code": "rodina-residences-vladivostok-5"
-   },
-   {
-    "iblock": "projects",
-    "code": "marriott-imperial-plaza-hotel-moskva-2022"
-   },
-   {
-    "iblock": "projects",
-    "code": "osnashchenie-chastnoy-rezidentsii-barvikha-moskovskaya-oblast-2026-god"
-   }
-  ],
-  "BRANDS": [
-   {
-    "iblock": "brands",
-    "code": "rational"
-   },
-   {
-    "iblock": "brands",
-    "code": "hobart"
-   },
-   {
-    "iblock": "brands",
-    "code": "winterhalter"
-   },
-   {
-    "iblock": "brands",
-    "code": "hoshizaki"
-   },
-   {
-    "iblock": "brands",
-    "code": "sayl"
-   },
-   {
-    "iblock": "brands",
-    "code": "angelo-po"
-   },
-   {
-    "iblock": "brands",
-    "code": "mkn"
-   },
-   {
-    "iblock": "brands",
-    "code": "bertos"
-   },
-   {
-    "iblock": "brands",
-    "code": "coldline"
-   },
-   {
-    "iblock": "brands",
-    "code": "halton"
-   },
-   {
-    "iblock": "brands",
-    "code": "moretti-forni"
-   },
-   {
-    "iblock": "brands",
-    "code": "tolon"
-   },
-   {
-    "iblock": "brands",
-    "code": "jensen"
-   },
-   {
-    "iblock": "brands",
-    "code": "danube"
-   },
-   {
-    "iblock": "brands",
-    "code": "imesa"
-   },
-   {
-    "iblock": "brands",
-    "code": "fermest"
-   },
-   {
-    "iblock": "brands",
-    "code": "macpi"
-   },
-   {
-    "iblock": "brands",
-    "code": "pony"
-   },
-   {
-    "iblock": "brands",
-    "code": "hawo"
-   },
-   {
-    "iblock": "brands",
-    "code": "oasis"
-   },
-   {
-    "iblock": "brands",
-    "code": "sovrana"
-   },
-   {
-    "iblock": "brands",
-    "code": "fresco-maggiore"
-   },
-   {
-    "iblock": "brands",
-    "code": "frette"
-   },
-   {
-    "iblock": "brands",
-    "code": "de-witte-lietaer"
-   },
-   {
-    "iblock": "brands",
-    "code": "standard-textile"
-   },
-   {
-    "iblock": "brands",
-    "code": "muhldorfer"
-   },
-   {
-    "iblock": "brands",
-    "code": "welspun-hospitality"
-   },
-   {
-    "iblock": "brands",
-    "code": "hanse-textile"
-   },
-   {
-    "iblock": "brands",
-    "code": "creadore"
-   },
-   {
-    "iblock": "brands",
-    "code": "greiff"
-   }
-  ]
- },
- "seo": {
-  "ELEMENT_META_TITLE": "Компания ПРОФЭКВИП - работаем на рынке с 2004 года.",
-  "ELEMENT_META_DESCRIPTION": "ПРОФЭКВИП осуществляет комплексное оснащение объектов питания, отелей, прачечных и химчисток, технологическим оборудованием, текстилем и химией с 2004 года.",
-  "ELEMENT_PAGE_TITLE": "О компании ПРОФЭКВИП"
- },
- "cards": {},
- "files": {
-  "9801001": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "941",
-   "WIDTH": "1672",
-   "FILE_SIZE": "284483",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-slide-mantera.jpg",
-   "ORIGINAL_NAME": "about-slide-mantera.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
+  "seo": {
+    "ELEMENT_META_TITLE": "Компания ПРОФЭКВИП - работаем на рынке с 2004 года.",
+    "ELEMENT_META_DESCRIPTION": "ПРОФЭКВИП осуществляет комплексное оснащение объектов питания, отелей, прачечных и химчисток, технологическим оборудованием, текстилем и химией с 2004 года.",
+    "ELEMENT_PAGE_TITLE": "О компании ПРОФЭКВИП"
   },
-  "9801002": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "751",
-   "WIDTH": "1200",
-   "FILE_SIZE": "146503",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-slide-design.jpg",
-   "ORIGINAL_NAME": "about-slide-design.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801003": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "640",
-   "WIDTH": "1600",
-   "FILE_SIZE": "158926",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-slide-service.jpg",
-   "ORIGINAL_NAME": "about-slide-service.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801004": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "859",
-   "WIDTH": "1832",
-   "FILE_SIZE": "258781",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-hotel.jpg",
-   "ORIGINAL_NAME": "about-hotel.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801005": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "941",
-   "WIDTH": "1672",
-   "FILE_SIZE": "193257",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-restaurant.jpg",
-   "ORIGINAL_NAME": "about-restaurant.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801006": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "992",
-   "WIDTH": "1586",
-   "FILE_SIZE": "225509",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-laundry.jpg",
-   "ORIGINAL_NAME": "about-laundry.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801007": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "1024",
-   "WIDTH": "1536",
-   "FILE_SIZE": "332358",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-spa.jpg",
-   "ORIGINAL_NAME": "about-spa.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801008": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "931",
-   "WIDTH": "1689",
-   "FILE_SIZE": "207268",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-private.jpg",
-   "ORIGINAL_NAME": "about-private.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801009": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "626",
-   "WIDTH": "1000",
-   "FILE_SIZE": "67429",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-bureau.jpg",
-   "ORIGINAL_NAME": "about-bureau.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
-  },
-  "9801010": {
-   "MODULE_ID": "iblock",
-   "HEIGHT": "730",
-   "WIDTH": "1128",
-   "FILE_SIZE": "113006",
-   "CONTENT_TYPE": "image/jpeg",
-   "SUBDIR": "landing/about",
-   "FILE_NAME": "about-service.jpg",
-   "ORIGINAL_NAME": "about-service.jpg",
-   "DESCRIPTION": "",
-   "bundled": true
+  "cards": {},
+  "files": {
+    "9801001": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "941",
+      "WIDTH": "1672",
+      "FILE_SIZE": "284483",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-slide-mantera.jpg",
+      "ORIGINAL_NAME": "about-slide-mantera.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801002": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "751",
+      "WIDTH": "1200",
+      "FILE_SIZE": "146503",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-slide-design.jpg",
+      "ORIGINAL_NAME": "about-slide-design.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801003": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "640",
+      "WIDTH": "1600",
+      "FILE_SIZE": "158926",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-slide-service.jpg",
+      "ORIGINAL_NAME": "about-slide-service.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801004": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "859",
+      "WIDTH": "1832",
+      "FILE_SIZE": "258781",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-hotel.jpg",
+      "ORIGINAL_NAME": "about-hotel.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801005": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "941",
+      "WIDTH": "1672",
+      "FILE_SIZE": "193257",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-restaurant.jpg",
+      "ORIGINAL_NAME": "about-restaurant.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801006": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "992",
+      "WIDTH": "1586",
+      "FILE_SIZE": "225509",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-laundry.jpg",
+      "ORIGINAL_NAME": "about-laundry.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801007": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "1024",
+      "WIDTH": "1536",
+      "FILE_SIZE": "332358",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-spa.jpg",
+      "ORIGINAL_NAME": "about-spa.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801008": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "931",
+      "WIDTH": "1689",
+      "FILE_SIZE": "207268",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-private.jpg",
+      "ORIGINAL_NAME": "about-private.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801009": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "626",
+      "WIDTH": "1000",
+      "FILE_SIZE": "67429",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-bureau.jpg",
+      "ORIGINAL_NAME": "about-bureau.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801010": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "730",
+      "WIDTH": "1128",
+      "FILE_SIZE": "113006",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-service.jpg",
+      "ORIGINAL_NAME": "about-service.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801011": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "900",
+      "WIDTH": "900",
+      "FILE_SIZE": "36698",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-cat-laundry.jpg",
+      "ORIGINAL_NAME": "about-cat-laundry.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801012": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "900",
+      "WIDTH": "900",
+      "FILE_SIZE": "65934",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-cat-kitchen.jpg",
+      "ORIGINAL_NAME": "about-cat-kitchen.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801013": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "900",
+      "WIDTH": "900",
+      "FILE_SIZE": "56841",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-cat-textile.jpg",
+      "ORIGINAL_NAME": "about-cat-textile.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801014": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "900",
+      "WIDTH": "900",
+      "FILE_SIZE": "42891",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-cat-chemistry.jpg",
+      "ORIGINAL_NAME": "about-cat-chemistry.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801015": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "900",
+      "WIDTH": "900",
+      "FILE_SIZE": "45765",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-cat-furniture.jpg",
+      "ORIGINAL_NAME": "about-cat-furniture.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    },
+    "9801016": {
+      "MODULE_ID": "iblock",
+      "HEIGHT": "900",
+      "WIDTH": "900",
+      "FILE_SIZE": "33789",
+      "CONTENT_TYPE": "image/jpeg",
+      "SUBDIR": "landing/about",
+      "FILE_NAME": "about-cat-lighting.jpg",
+      "ORIGINAL_NAME": "about-cat-lighting.jpg",
+      "DESCRIPTION": "",
+      "bundled": true
+    }
   }
- }
 }

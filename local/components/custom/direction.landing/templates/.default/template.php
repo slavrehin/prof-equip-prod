@@ -1311,6 +1311,17 @@ $splitSec = static function (string $key, array $sec, bool $dark, string $art0) 
       </div>
       <?php endif; ?>
     </div>
+    <?php if (!empty($arResult['libraryCats'])): /* «О компании»: чем оснащаем — категории каталога */ ?>
+    <?php if ($sec['formTitle']): ?><h3 class="dl-libcats__title"><?= $h($sec['formTitle']) ?></h3><?php endif; ?>
+    <div class="dl-libcats">
+      <?php foreach (array_slice($arResult['libraryCats'], 0, 6) as $p): $tag = $p['url'] ? 'a' : 'div'; ?>
+      <<?= $tag ?> class="dl-libcat"<?= $p['url'] ? ' href="' . $h($p['url']) . '"' : '' ?>>
+        <span class="dl-libcat__pic"><?php if ($p['pic']): ?><?= profequip_LandingPicture($p['pic'], [360, 360], ['alt' => $p['caption'], 'sizes' => '(max-width:860px) 45vw, 15vw', 'lazy' => true]) ?><?php endif; ?></span>
+        <span class="dl-libcat__name"><?= $h($p['caption']) ?></span>
+      </<?= $tag ?>>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
   </div>
 </section>
 <?php endif; ?>

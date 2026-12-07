@@ -527,6 +527,17 @@ html.dl-modal-open body{overflow:hidden} /* не на html: overflow:hidden у h
 .dl-library--link:hover .dl-ph img{transform:scale(1.04)}
 .dl-library__stub > svg.dl-art{right:50%;transform:translateX(50%);height:52%;bottom:26%;color:rgba(27,33,85,.28)}
 .dl-library__stub-cap{position:absolute;left:12px;right:12px;bottom:12px;font-size:13px;line-height:1.3;color:var(--muted)}
+/* «О компании»: ряд категорий товаров под мозаикой объектов */
+.dl .dl-libcats__title{margin:48px 0 20px;font-size:24px;line-height:1.25}
+.dl-libcats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.dl-libcat{display:flex;flex-direction:column;background:#fff;border-radius:var(--r-img);overflow:hidden;color:inherit;text-decoration:none;transition:box-shadow .25s ease}
+.dl-libcat__pic{display:block;aspect-ratio:1/1;padding:14px}
+.dl-libcat__pic img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s ease}
+.dl-libcat__name{display:block;padding:0 16px 16px;font-size:14px;line-height:1.3;font-weight:600}
+a.dl-libcat:hover{box-shadow:0 10px 30px rgba(14,19,56,.10)}
+a.dl-libcat:hover .dl-libcat__pic img{transform:scale(1.05)}
+@media (max-width:1100px){.dl-libcats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.dl .dl-libcats__title{margin-top:32px;font-size:19px}.dl-libcats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 @media (max-width:860px){
   .dl-library{flex-direction:column;height:auto}
   .dl-library__big{flex:none;height:auto;aspect-ratio:4/3}

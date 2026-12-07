@@ -270,7 +270,11 @@ $buildStatic = static function () use ($direction, $dirIblockCode, $lp): array {
     // --- библиотека ----------------------------------------------------------
     $out['library'] = array_map(static fn(array $r) => [
         'pic' => (int)$r['pic'], 'caption' => $text($r, 'caption'), 'url' => $text($r, 'url'),
+        'kind' => $text($r, 'kind'),
     ], $decode('LAND_LIBRARY'));
+    // «О компании»: строки «Категория товаров» — отдельный ряд плиток, в мозаику объектов не попадают
+    $out['libraryCats'] = array_values(array_filter($out['library'], static fn(array $p) => $p['kind'] === 'cat'));
+    $out['library'] = array_values(array_filter($out['library'], static fn(array $p) => $p['kind'] !== 'cat'));
 
     // --- вопросы и ответы -------------------------------------------------------
     $out['faq'] = array_map(static fn(array $r) => [
