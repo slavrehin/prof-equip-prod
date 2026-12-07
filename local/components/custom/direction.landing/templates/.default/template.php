@@ -56,6 +56,12 @@ $sectionOrderMaps = [
         'design' => 8, 'solutions' => 9, 'compare' => 10, 'parts' => 11, 'supply' => 12, 'service' => 13,
         'partners' => 14, 'reviews' => 15, 'guarantee' => 16, 'expert' => 17, 'faq' => 18, 'final' => 19,
     ],
+    // О компании (Б24 #9801): слайдер · проекты · кого оснащаем (фото) · направления (кольцо) · бренды ·
+    // этапы · проектное бюро (тёмная) · сервис (светлая) · новости · контакты и форма
+    'about' => [
+        'top' => 1, 'projects' => 2, 'library' => 3, 'guarantee' => 4, 'brands' => 5, 'design' => 6,
+        'supply' => 7, 'service' => 8, 'expert' => 9, 'final' => 10,
+    ],
 ];
 // Цели Метрики с префиксом направления (kuhnya_hero_cta, kuhnya_lead …) и микроразметка Service —
 // пока только у Кухни, у остальных направлений поведение не меняется

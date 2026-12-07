@@ -167,8 +167,8 @@ function profequip_LandingSchema(): array
         'tech' => ['Технологии (карточки — в свойстве «Технологии»)', [$b['title'](), $b['lead'](), $b['anchor']()]],
         'tech_form' => ['Небольшая форма после технологий', [$b['title'](), $b['lead'](), $b['btn'](), $b['ok'](), $b['source']()]],
         'design' => ['Проектирование и комплексное оснащение (шаги — в свойстве «Этапы проектирования»)', [$b['title'](), $b['lead'](), $b['anchor'](),
-            $f('steps_view', 'Вид этапов', 'select', ['only' => ['kuhnya', 'textile'], 'options' => ['cards' => 'Карточки в ряд — всё видно сразу', 'timeline' => 'Лента с иконками — все этапы видны сразу'], 'hint' => 'Пусто — степпер с панелью под кружками']),
-            $b['note'](['label' => 'Плашка под этапами: текст', 'only' => ['textile']]), $b['btn'](['label' => 'Плашка под этапами: кнопка', 'only' => ['textile'], 'hint' => 'Ведёт к финальной форме. Пусто — плашки нет.']), $b['source'](['only' => ['textile']]),
+            $f('steps_view', 'Вид этапов', 'select', ['only' => ['kuhnya', 'textile', 'aboutpage'], 'options' => ['cards' => 'Карточки в ряд — всё видно сразу', 'timeline' => 'Лента с иконками — все этапы видны сразу'], 'hint' => 'Пусто — степпер с панелью под кружками']),
+            $b['note'](['label' => 'Плашка под этапами: текст', 'only' => ['textile', 'aboutpage']]), $b['btn'](['label' => 'Плашка под этапами: кнопка', 'only' => ['textile', 'aboutpage'], 'hint' => 'Ведёт к финальной форме. Пусто — плашки нет.']), $b['source'](['only' => ['textile', 'aboutpage']]),
         ]],
         'tz' => ['Форма «Уже есть план или ТЗ?»', [
             $b['title'](), $b['lead'](), $b['btn'](), $b['ok'](), $b['source'](),
@@ -185,6 +185,7 @@ function profequip_LandingSchema(): array
         'expert' => ['Экспертный центр (статьи и новости — в свойствах «Статьи блога» и «Новости»)', [
             $b['title'](), $b['lead'](), $b['anchor'](),
             $b['links'](['hint' => 'Например «/blog/» — «Все статьи»']),
+            $b['limit'](['label' => 'Свежие новости автоматически: сколько', 'only' => ['aboutpage'], 'hint' => 'Работает, если в свойствах «Статьи блога» и «Новости» ничего не выбрано: подставляются последние новости сайта. Пусто — блока нет.']),
         ]],
         'faq' => ['Вопросы и ответы (вопросы — в свойстве «Вопросы и ответы»)', [$b['title'](), $b['lead'](), $b['anchor']()]],
         'final' => ['Финальная форма', [
@@ -288,7 +289,7 @@ function profequip_LandingSchema(): array
                 $f('points', 'Что делаем (2 пункта)', 'pairs', ['only' => ['kuhnya'], 'labels' => ['Пункт', '—'], 'max' => 3]),
                 $f('output', 'На выходе', 'text', ['only' => ['kuhnya']]),
                 $f('need', 'Нужно от вас', 'text', ['only' => ['kuhnya']]),
-                $f('icon', 'Иконка этапа', 'select', ['only' => ['textile'], 'options' => $icons, 'hint' => 'Для вида «Лента с иконками»']),
+                $f('icon', 'Иконка этапа', 'select', ['only' => ['textile', 'aboutpage'], 'options' => $icons, 'hint' => 'Для вида «Лента с иконками»']),
                 $f('pic', 'Фото справа от текста', 'image', ['hint' => 'Необязательно. Без фото карточка этапа остаётся текстовой.']),
             ],
         ],
@@ -368,6 +369,7 @@ function profequip_LandingDirectionBlocks(): array
     return [
         'prachechnaya' => ['anchors', 'projects', 'consult', 'cats', 'stock', 'brands', 'parts', 'solutions', 'calc', 'design', 'tz', 'guarantee', 'expert', 'final'],
         'textile' => ['anchors', 'projects', 'task', 'stock', 'brands', 'own', 'fm', 'brand_custom', 'solutions', 'tech', 'tech_form', 'design', 'reviews', 'guarantee', 'guarantee_form', 'library', 'faq', 'final'],
+        'aboutpage' => ['anchors', 'projects', 'library', 'guarantee', 'brands', 'design', 'supply', 'service', 'expert', 'final', 'sticky'],
         'kuhnya' => ['anchors', 'fork', 'trust', 'projects', 'consult', 'task', 'checklist', 'stock', 'library', 'brands', 'certs', 'tz', 'solutions', 'compare', 'parts', 'supply', 'service', 'design', 'partners', 'reviews', 'guarantee', 'expert', 'faq', 'final', 'sticky'],
     ];
 }

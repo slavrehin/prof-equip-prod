@@ -120,6 +120,15 @@ $buildStatic = static function () use ($direction, $dirIblockCode, $lp): array {
     if (isset($sections['expert'])) { // статьи и новости — обычные свойства-привязки элемента направления
         $sections['expert']['blogIds'] = array_map('intval', $lp($dirProps, 'LAND_MAT_BLOG', true));
         $sections['expert']['newsIds'] = array_map('intval', $lp($dirProps, 'LAND_MAT_NEWS', true));
+        // «О компании»: ничего не выбрано, но задано «сколько» — последние новости сайта
+        $autoNews = $sections['expert']['limit'];
+        if ($autoNews > 0 && !$sections['expert']['blogIds'] && !$sections['expert']['newsIds'] && ($newsIb = $iblockId('news'))) {
+            $rs = \CIBlockElement::GetList(['ACTIVE_FROM' => 'DESC', 'ID' => 'DESC'],
+                ['IBLOCK_ID' => $newsIb, 'ACTIVE' => 'Y', 'ACTIVE_DATE' => 'Y'], false, ['nTopCount' => $autoNews], ['ID']);
+            while ($r = $rs->Fetch()) {
+                $sections['expert']['newsIds'][] = (int)$r['ID'];
+            }
+        }
     }
     $out['sections'] = $sections;
 
