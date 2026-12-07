@@ -314,7 +314,8 @@
       $('b', rc).textContent = d.getAttribute('data-title');
       $('span', rc).textContent = d.getAttribute('data-text');
       var a = $('a', rc), href = d.getAttribute('data-link');
-      if (a) { a.textContent = d.getAttribute('data-label'); a.href = href || '#'; a.hidden = !href; }
+      if (a && a.classList.contains('dl-ring__hit')) { a.setAttribute('aria-label', d.getAttribute('data-title')); a.href = href || '#'; a.hidden = !href; }
+      else if (a) { a.textContent = d.getAttribute('data-label'); a.href = href || '#'; a.hidden = !href; }
     }
     nodes.forEach(function (n, i) {
       n.addEventListener('mouseenter', function () { pick(i); });

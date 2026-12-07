@@ -1255,10 +1255,12 @@ $splitSec = static function (string $key, array $sec, bool $dark, string $art0) 
         </button>
         <?php endforeach; ?>
       </div>
-      <div class="dl-ring__center" id="dl-ringCenter" aria-live="polite">
+      <div class="dl-ring__center<?= !array_filter(array_column($g, 'label')) && array_filter(array_column($g, 'url')) ? ' dl-ring__center--hit' : '' ?>" id="dl-ringCenter" aria-live="polite">
         <b><?= $h($g[0]['name']) ?></b>
         <span><?= $h($g[0]['text']) ?></span>
-        <?php if ($g[0]['url']): ?><a href="<?= $h($g[0]['url']) ?>"><?= $h($g[0]['label']) ?></a><?php endif; ?>
+        <?php if ($gHit = !array_filter(array_column($g, 'label'))): /* подписей ссылок нет — кликабелен весь круг */ ?>
+        <a class="dl-ring__hit" href="<?= $h($g[0]['url'] ?: '#') ?>" aria-label="<?= $h($g[0]['name']) ?>"<?= $g[0]['url'] ? '' : ' hidden' ?>><?= $ico('i-arrow') ?></a>
+        <?php elseif ($g[0]['url']): ?><a href="<?= $h($g[0]['url']) ?>"><?= $h($g[0]['label']) ?></a><?php endif; ?>
       </div>
     </div>
     <?php if ($has['guarantee_form']): $sec = $S['guarantee_form']; ?>

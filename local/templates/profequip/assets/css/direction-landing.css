@@ -368,6 +368,13 @@ a.dl-brand-featured:hover{border-color:var(--teal-2)}
 .dl-ring__center a{color:#fff;font-size:14px;text-decoration:underline;text-decoration-color:var(--teal-2);text-underline-offset:4px;margin-top:2px}
 .dl .dl-ring__center a{color:#fff}
 .dl-ring__center a:hover{text-decoration-color:#fff}
+/* весь круг — ссылка на направление (подписей ссылок нет); стрелка — только подсказка */
+.dl-ring__center--hit{transition:background .2s}
+.dl-ring__center--hit:has(.dl-ring__hit:not([hidden])):hover{background:var(--navy-deep)}
+.dl .dl-ring__center .dl-ring__hit{position:absolute;inset:0;border-radius:inherit;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9%;margin:0;text-decoration:none}
+.dl .dl-ring__center .dl-ring__hit[hidden]{display:none}
+.dl-ring__hit svg{width:22px;height:22px;stroke:var(--teal-2);fill:none;stroke-width:1.6;transition:transform .2s}
+.dl-ring__center--hit:hover .dl-ring__hit svg{transform:translateX(4px)}
 
 /* ---------- 09 Экспертный центр ---------- */
 .dl-exp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
@@ -656,6 +663,8 @@ a.dl-libcat:hover .dl-libcat__pic img{transform:scale(1.05)}
   .dl-ring__center{position:static;transform:none;width:100%;aspect-ratio:auto;border-radius:var(--r-card);padding:20px 22px;margin-top:24px;text-align:left;justify-items:start;gap:6px}
   .dl-ring__center b{font-size:17px}
   .dl-ring__center a{margin-top:6px}
+  .dl-ring__center--hit{position:relative;left:auto;top:auto;padding-right:56px}
+  .dl .dl-ring__center .dl-ring__hit{align-items:center;justify-content:flex-end;padding:0 22px 0 0}
   .dl-node b{font-size:13px;max-width:110px}
   .dl-node--l b{left:0;transform:none;text-align:left}
   .dl-node--r b{left:auto;right:0;transform:none;text-align:right}
