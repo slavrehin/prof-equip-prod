@@ -1,0 +1,5 @@
+<?php
+$sSectionName = "Консалтинг";
+$arDirProperties = [
+
+];

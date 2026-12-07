@@ -1,0 +1,178 @@
+/* Информационные страницы: «О компании», «Технологическое проектирование»,
+   «Сервисное обслуживание», «Консалтинг» (Б24 #9801). Всё внутри .ip-page. */
+.ip-page {
+  --ip-ink: #17243a;
+  --ip-navy: #1a2b4e;
+  --ip-blue: #245e9b;
+  --ip-link: #174f8b;
+  --ip-muted: #46586f;
+  --ip-soft: #f3f7fc;
+  --ip-line: #dce7f1;
+  color: var(--ip-ink);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.ip-page *, .ip-page *::before, .ip-page *::after { box-sizing: border-box; }
+.ip-page h2, .ip-page h3, .ip-page p, .ip-page figure, .ip-page dl, .ip-page dd, .ip-page ul, .ip-page ol { margin: 0; }
+.ip-page h2, .ip-page h3 { color: var(--ip-navy); line-height: 1.15; letter-spacing: -.02em; }
+.ip-page h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 700; }
+.ip-page h3 { font-size: clamp(18px, 1.7vw, 22px); font-weight: 700; }
+.ip-page img { display: block; max-width: 100%; height: auto; }
+.ip-page strong, .ip-page b { font-weight: 700; }
+.ip-page .ip-top { margin-bottom: 0; }
+.ip-top .title-block { margin-bottom: 28px; }
+.ip-page a { text-underline-offset: .2em; }
+.ip-page a:focus-visible { outline: 3px solid #3777b7; outline-offset: 4px; }
+.ip-page [id] { scroll-margin-top: 8.5rem; }
+
+.ip-link { color: var(--ip-link); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(23, 79, 139, .35); }
+.ip-link:hover { text-decoration-color: currentColor; }
+.ip-arrow::after { content: "\00a0→"; }
+.ip-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+.ip-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border: 1px solid var(--ip-blue); border-radius: 8px; background: var(--ip-blue); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s; }
+.ip-btn:hover { background: #154674; color: #fff; }
+.ip-phone { color: inherit; font-weight: 700; white-space: nowrap; text-decoration: none; }
+
+/* Первый экран */
+.ip-hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: clamp(24px, 4.5vw, 72px); padding: 8px 0 28px; }
+.ip-hero__copy { display: grid; gap: 18px; }
+.ip-lead { color: var(--ip-muted); font-size: clamp(16px, 1.35vw, 19px); max-width: 60ch; }
+.ip-hero__figure { border-radius: 12px; overflow: hidden; background: #d7e2eb; aspect-ratio: 1.58; }
+.ip-hero__figure img { width: 100%; height: 100%; object-fit: cover; }
+.ip-hero__figure--caption { overflow: visible; background: none; aspect-ratio: auto; }
+.ip-hero__figure--caption img { aspect-ratio: 1.6; border-radius: 12px; object-position: center 36%; }
+.ip-hero__figure figcaption { margin-top: 7px; color: var(--ip-muted); font-size: 13px; }
+
+.ip-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ip-line); border-bottom: 1px solid var(--ip-line); padding: 16px 0; }
+.ip-facts > div { padding: 3px 20px; }
+.ip-facts > div:first-child { padding-left: 0; }
+.ip-facts > div + div { border-left: 1px solid var(--ip-line); }
+.ip-facts dt { color: var(--ip-navy); font-size: clamp(17px, 1.8vw, 22px); font-weight: 700; line-height: 1.22; }
+.ip-facts dd { margin-top: 4px; color: var(--ip-muted); font-size: 14px; }
+
+/* Навигация по разделам */
+.ip-nav { border-bottom: 1px solid var(--ip-line); background: #fff; }
+.ip-nav .container { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-top: 10px; padding-bottom: 10px; }
+.ip-nav a { padding: 7px 12px; border-radius: 7px; color: #304862; font-size: 14px; font-weight: 700; text-decoration: none; }
+.ip-nav a:hover { background: #eaf2fb; color: #154674; }
+
+/* Секции */
+.ip-block { padding: clamp(40px, 5.4vw, 72px) 0; }
+.ip-block--tint { background: var(--ip-soft); }
+.ip-block--line { border-top: 1px solid var(--ip-line); }
+.ip-head { margin-bottom: 24px; }
+.ip-head > p { margin-top: 10px; color: var(--ip-muted); max-width: 80ch; }
+.ip-head--split { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 28px; }
+.ip-head--split > div > p { margin-top: 10px; color: var(--ip-muted); max-width: 80ch; }
+.ip-text { color: var(--ip-muted); max-width: 84ch; }
+.ip-text p + p { margin-top: 10px; }
+.ip-text + .ip-route { margin-top: 28px; }
+.ip-note { margin-top: 20px; }
+
+.ip-grid { display: grid; gap: 16px; }
+.ip-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ip-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ip-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(18px, 2.1vw, 28px); border: 1px solid var(--ip-line); border-radius: 12px; background: var(--ip-soft); }
+.ip-card--white { background: #fff; }
+.ip-card p { color: var(--ip-muted); }
+.ip-card .ip-link { margin-top: auto; padding-top: 4px; }
+.ip-card--wide { grid-column: 1 / -1; }
+.ip-brands { color: #314966 !important; }
+
+/* Этапы */
+.ip-route { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.ip-route li { position: relative; padding-top: 22px; border-top: 2px solid #a6c4e7; }
+.ip-route li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: #2563a8; }
+.ip-route h3 { margin-bottom: 7px; font-size: 20px; }
+.ip-route p { color: var(--ip-muted); }
+
+/* Карточки проектов */
+.ip-project { display: flex; flex-direction: column; border: 1px solid var(--ip-line); border-radius: 12px; overflow: hidden; background: #fff; }
+.ip-project > a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.ip-project img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #dce7f1; }
+.ip-project__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: clamp(16px, 2vw, 24px); }
+.ip-project__type { color: #1c548d; font-size: 14px; font-weight: 700; }
+.ip-project__body p { color: var(--ip-muted); }
+.ip-project__body .ip-link { margin-top: auto; padding-top: 4px; font-size: 15px; }
+.ip-project > a:hover h3 { text-decoration: underline; }
+.ip-clients { margin-bottom: 20px; color: #44546a; }
+.ip-more { margin-top: 22px; border: 1px solid var(--ip-line); border-radius: 9px; background: #fff; }
+.ip-more summary { padding: 14px 18px; color: var(--ip-link); font-weight: 700; cursor: pointer; }
+.ip-more__body { padding: 0 18px 16px; }
+.ip-more__body p + p { margin-top: 8px; }
+
+/* «О компании»: собственные проектное бюро и сервисная служба */
+.ip-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 34%); gap: clamp(24px, 5vw, 72px); align-items: start; padding: 8px 0 36px; }
+.ip-intro__offices { margin-top: 14px; font-size: 15px; }
+.ip-own { display: grid; gap: 12px; }
+.ip-own__item { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; align-items: center; padding: 16px 18px; border: 1px solid var(--ip-line); border-radius: 12px; background: var(--ip-soft); color: inherit; text-decoration: none; transition: border-color .2s, background .2s; }
+.ip-own__item:hover { border-color: #a6c4e7; background: #eaf2fb; }
+.ip-own__icon { grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: var(--ip-navy); color: #fff; }
+.ip-own__icon svg { width: 24px; height: 24px; }
+.ip-own__title { color: var(--ip-navy); font-size: 17px; font-weight: 700; line-height: 1.25; }
+.ip-own__text { color: var(--ip-muted); font-size: 14px; line-height: 1.4; }
+.ip-own__item:hover .ip-own__title { text-decoration: underline; }
+
+/* Проектирование: состав проекта */
+.ip-docs { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(20px, 4.2vw, 52px); align-items: start; }
+.ip-doc-list { list-style: none; padding: 0; border-top: 1px solid var(--ip-line); }
+.ip-doc-list li { padding: 13px 0; border-bottom: 1px solid var(--ip-line); }
+.ip-doc-list h3 { margin-bottom: 4px; font-size: 19px; }
+.ip-doc-list p { color: var(--ip-muted); }
+.ip-doc-visual img { width: 100%; aspect-ratio: 1.6; object-fit: contain; background: #fff; border: 1px solid var(--ip-line); border-radius: 11px; }
+.ip-doc-visual figcaption { margin-top: 7px; color: var(--ip-muted); font-size: 14px; }
+.ip-box { margin-top: 26px; padding: 18px 22px; border: 1px solid var(--ip-line); border-radius: 10px; }
+.ip-box--tint { background: var(--ip-soft); }
+.ip-box--top { margin: 0 0 20px; }
+.ip-box h3 { margin-bottom: 6px; }
+.ip-box p { color: var(--ip-muted); }
+
+/* Сервис: география */
+.ip-geo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; }
+.ip-geo__copy p { margin-top: 12px; color: var(--ip-muted); max-width: 55ch; }
+.ip-geo__copy .ip-link { display: inline-block; margin-top: 14px; }
+.ip-geo dl { padding: 8px clamp(15px, 3vw, 32px); border-left: 2px solid #3777b7; }
+.ip-geo dl div + div { margin-top: 12px; }
+.ip-geo dt { color: var(--ip-navy); font-weight: 700; }
+.ip-geo dd { color: var(--ip-muted); }
+
+/* Консалтинг: компетенции */
+.ip-expertise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ip-expertise article { padding-top: 14px; border-top: 2px solid #3777b7; }
+.ip-expertise p { margin-top: 8px; color: var(--ip-muted); }
+.ip-expertise .ip-link { display: inline-block; margin-top: 8px; }
+
+/* Что указать в заявке — перед стандартной формой */
+.ip-request { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(18px, 4vw, 52px); align-items: start; padding: clamp(22px, 4vw, 44px); border: 1px solid var(--ip-line); border-radius: 14px; background: var(--ip-soft); }
+.ip-request p { margin-top: 12px; color: var(--ip-muted); }
+.ip-request .ip-actions { margin-top: 20px; }
+.ip-checklist { padding-left: clamp(16px, 2vw, 28px); border-left: 2px solid #3777b7; }
+.ip-checklist h3 { margin-bottom: 9px; }
+.ip-checklist ul { padding-left: 1.2em; color: var(--ip-muted); list-style: disc; }
+.ip-checklist li + li { margin-top: 3px; }
+.ip-block--request { padding-top: 0; }
+
+@media (max-width: 991px) {
+  .ip-grid--3, .ip-expertise { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-route { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+  .ip-intro { grid-template-columns: 1fr; }
+  .ip-own { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ip-facts > div { padding-inline: 12px; }
+  .ip-facts dd { font-size: 13px; }
+}
+@media (max-width: 767px) {
+  .ip-hero, .ip-docs, .ip-geo, .ip-request, .ip-grid--2, .ip-grid--3, .ip-expertise, .ip-own, .ip-route { grid-template-columns: 1fr; }
+  .ip-hero { padding-top: 0; gap: 18px; }
+  .ip-hero__figure { aspect-ratio: 1.9; }
+  .ip-hero__figure--caption { aspect-ratio: auto; }
+  .ip-hero__figure--caption img { aspect-ratio: 1.9; }
+  .ip-facts { grid-template-columns: 1fr; padding: 0; }
+  .ip-facts > div, .ip-facts > div:first-child { padding: 10px 0; }
+  .ip-facts > div + div { border-left: 0; border-top: 1px solid var(--ip-line); }
+  .ip-nav .container { gap: 2px 6px; }
+  .ip-nav a { padding: 6px 7px; font-size: 13px; }
+  .ip-card--wide { grid-column: auto; }
+  .ip-project img { aspect-ratio: 16 / 8; }
+  .ip-checklist { padding: 16px 0 0; border-left: 0; border-top: 2px solid #3777b7; }
+  .ip-head { margin-bottom: 16px; }
+}
