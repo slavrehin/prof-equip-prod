@@ -116,7 +116,7 @@
         "link_url": "/tehnologicheskoe-proektirovanie/",
         "btn2_text": "Консалтинг",
         "btn2_url": "/konsalting/",
-        "pic": 9801017,
+        "pic": 9801018,
         "active": 1
       },
       "service": {
@@ -756,15 +756,15 @@
       "DESCRIPTION": "",
       "bundled": true
     },
-    "9801017": {
+    "9801018": {
       "MODULE_ID": "iblock",
       "HEIGHT": "1086",
       "WIDTH": "1448",
-      "FILE_SIZE": "270713",
+      "FILE_SIZE": "240809",
       "CONTENT_TYPE": "image/jpeg",
       "SUBDIR": "landing/about",
-      "FILE_NAME": "about-bureau-plan.jpg",
-      "ORIGINAL_NAME": "about-bureau-plan.jpg",
+      "FILE_NAME": "about-bureau-pc.jpg",
+      "ORIGINAL_NAME": "about-bureau-pc.jpg",
       "DESCRIPTION": "",
       "bundled": true
     }
