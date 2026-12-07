@@ -43,6 +43,7 @@ function profequip_LandingSchema(): array
         'i-pen' => 'Эскиз, дизайн (пиктограмма)', 'i-swatch' => 'Образцы ткани (пиктограмма)',
         'i-factory' => 'Фабрика (пиктограмма)', 'i-truck' => 'Доставка (пиктограмма)',
         'i-kitchen' => 'Кухня, кастрюля (пиктограмма)',
+        'pin' => 'Метка на карте (города, офисы)',
     ];
 
     $f = static fn(string $code, string $label, string $type = 'text', array $extra = []): array
@@ -195,6 +196,7 @@ function profequip_LandingSchema(): array
             $b['items'](['label' => 'Темы обращения', 'labels' => ['Название темы', 'Код (buy, calc, kp, project, service)'], 'max' => 8,
                 'hint' => 'Код kp выбирается кнопкой «Получить КП»']),
             $f('company', 'Поле «Компания»', 'select', ['only' => ['kuhnya'], 'options' => ['y' => 'Показывать']]),
+            $f('offices', 'Представительства под контактами', 'select', ['only' => ['aboutpage'], 'options' => ['y' => 'Показывать'], 'hint' => 'Город, телефон и адрес — из инфоблока «Контакты»: все активные элементы с адресом, кроме главного офиса.']),
             $f('file_hint', 'Подпись у вложения', 'text', ['only' => ['kuhnya'], 'hint' => 'Например «PDF, DWG, XLSX, JPG — до 20 МБ». Пусто — «до 25 МБ».']),
             $f('file_max', 'Предел размера вложения, МБ', 'number', ['only' => ['kuhnya'], 'hint' => 'По умолчанию 25']),
         ]],
@@ -229,7 +231,7 @@ function profequip_LandingSchema(): array
         ],
         'LAND_ADVANTAGES' => [
             'name' => 'Преимущества под слайдером', 'sort' => 820, 'mode' => 'list', 'item' => 'Преимущество', 'max' => 4, 'titleField' => 'title',
-            'fields' => [$f('title', 'Название'), $f('text', 'Пояснение', 'text', ['only' => ['kuhnya']]), $f('icon', 'Иконка', 'select', ['options' => $icons])],
+            'fields' => [$f('title', 'Название'), $f('text', 'Пояснение', 'text', ['only' => ['kuhnya', 'aboutpage']]), $f('icon', 'Иконка', 'select', ['options' => $icons])],
         ],
         'LAND_SOLUTIONS' => [
             'name' => 'Решения (вкладки)', 'sort' => 830, 'mode' => 'list', 'item' => 'Решение', 'max' => 32, 'titleField' => 'title',

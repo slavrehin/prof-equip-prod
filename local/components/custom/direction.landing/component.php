@@ -101,6 +101,7 @@ $buildStatic = static function () use ($direction, $dirIblockCode, $lp): array {
             'clientsTitle' => $text($r, 'clients_title'),
             'poolType' => $text($r, 'pool_type'),
             'company' => $text($r, 'company') === 'y',
+            'offices' => $text($r, 'offices') === 'y',
             'fileHint' => $text($r, 'file_hint'),
             'fileMax' => (int)($r['file_max'] ?? 0),
             'noStock' => $text($r, 'no_stock') === 'y',
@@ -495,6 +496,22 @@ $buildStatic = static function () use ($direction, $dirIblockCode, $lp): array {
             $contacts['email'] = (string)$lp($p, 'EMAIL');
             $addr = $p['ADDRESS']['~VALUE'] ?? '';
             $contacts['address'] = trim(strip_tags((string)(is_array($addr) ? ($addr['TEXT'] ?? '') : $addr)));
+        }
+        $usedIblocks[1] = 1;
+    }
+    // «О компании»: представительства — остальные элементы «Контактов» с адресом
+    $contacts['offices'] = [];
+    if (!empty($sections['final']['offices'])) {
+        $rs = \CIBlockElement::GetList(['SORT' => 'ASC', 'ID' => 'ASC'], ['IBLOCK_ID' => 1, 'ACTIVE' => 'Y', '!ID' => (int)$contactId], false, false, ['ID', 'IBLOCK_ID', 'NAME']);
+        while ($ob = $rs->GetNextElement()) {
+            $f = $ob->GetFields();
+            $p = $ob->GetProperties();
+            $addr = $p['ADDRESS']['~VALUE'] ?? '';
+            $addr = trim(strip_tags((string)(is_array($addr) ? ($addr['TEXT'] ?? '') : $addr)));
+            if ($addr === '') {
+                continue;
+            }
+            $contacts['offices'][] = ['name' => (string)$f['~NAME'], 'phone' => (string)$lp($p, 'PHONE'), 'address' => $addr];
         }
         $usedIblocks[1] = 1;
     }

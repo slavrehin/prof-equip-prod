@@ -434,7 +434,7 @@ $splitSec = static function (string $key, array $sec, bool $dark, string $art0) 
     <div class="dl-container">
       <ul class="dl-adv__grid">
         <?php foreach ($arResult['advantages'] as $a): ?>
-        <li class="dl-adv__item"><?= $ico(strncmp($a['icon'], 'i-', 2) === 0 ? $a['icon'] : 'i-' . $a['icon']) ?><?php if ($a['text'] !== ''): ?><span><b><?= $h($a['name']) ?></b><small><?= $h($a['text']) ?></small></span><?php else: ?><b><?= $h($a['name']) ?></b><?php endif; ?></li>
+        <li class="dl-adv__item<?= $a['icon'] === 'pin' ? ' dl-adv__item--geo' : '' ?>"><?= $ico(strncmp($a['icon'], 'i-', 2) === 0 ? $a['icon'] : 'i-' . $a['icon']) ?><?php if ($a['text'] !== ''): ?><span><b><?= $h($a['name']) ?></b><small><?= $h($a['text']) ?></small></span><?php else: ?><b><?= $h($a['name']) ?></b><?php endif; ?></li>
         <?php endforeach; ?>
       </ul>
     </div>
@@ -1391,6 +1391,17 @@ $splitSec = static function (string $key, array $sec, bool $dark, string $art0) 
         <?php if ($c['email']): ?><a href="mailto:<?= $h($c['email']) ?>"><small>E-mail</small><?= $h($c['email']) ?></a><?php endif; ?>
         <?php if ($c['address']): ?><div class="dl-addr"><small>Головной офис</small><?= $h($c['address']) ?></div><?php endif; ?>
       </div>
+      <?php if (!empty($c['offices'])): ?>
+      <div class="dl-offices">
+        <?php foreach ($c['offices'] as $o): ?>
+        <div class="dl-office">
+          <small><?= $h($o['name']) ?></small>
+          <?php if ($o['phone']): ?><a href="tel:<?= $h(preg_replace('/[^\d+]/', '', $o['phone'])) ?>"><?= $h($o['phone']) ?></a><?php endif; ?>
+          <span><?= $h($o['address']) ?></span>
+        </div>
+        <?php endforeach; ?>
+      </div>
+      <?php endif; ?>
     </div>
     <div class="dl-fcard">
       <?= $formOpen($sec['source']) ?>
